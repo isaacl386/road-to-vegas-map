@@ -1,0 +1,7 @@
+# AI note draft for the assignment
+
+**Please revise this before submitting so it accurately describes what you personally checked.**
+
+I used ChatGPT/Codex to help plan, source, join, and build this Leaflet web map. The prompts that shaped the work were: “Find datasets for me and make a mock image of the map that I need to build”; “Can I just export a single layer from QGIS and do all the rest in Leaflet?”; and “Make sure it displays population, tourism in Vegas related to gambling, gambling percentage of populations of other cities, and travel routes.” The map uses a QGIS-exported Census place layer, Census Vintage 2025 population estimates, LVCVA visitor and air-origin reports, NCPG's national gambling survey, and a state-law dataset.
+
+One early assumption needed correction: the supplied place layer did not match every row in the Census estimates table. I checked the state-plus-place GEOID join and retained only the 13,553 exact geometry/population matches. I also checked that the source survey does not publish comparable gambling participation rates for individual cities. The map therefore identifies the 73% figure as a national adult benchmark and does not present it as a city rate. I reviewed the passenger counts as direct-air arrivals rather than all visitors, and labeled the map lines as origin connections rather than flight paths. Before turning this in, I will open the public page, test the popups and layer controls, and verify the credits and displayed data against the linked sources.
