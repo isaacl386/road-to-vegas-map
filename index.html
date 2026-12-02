@@ -263,7 +263,7 @@
     }
     async function load(){
       try{
-        const [p,r,s,c]=await Promise.all(['places.geojson','air-markets.geojson','state-gambling-status.geojson','context.json'].map(x=>fetch(`data/${x}`).then(res=>{if(!res.ok)throw new Error(`${x}: ${res.status}`);return res.json()})));
+        const [p,r,s,c]=await Promise.all(['places.geojson','air-markets.geojson','state-gambling-status.geojson','context.json?v=2'].map(x=>fetch(`data/${x}`).then(res=>{if(!res.ok)throw new Error(`${x}: ${res.status}`);return res.json()})));
         places=p;routes=r;states=s;context=c;
         const lv=context.lvcva_2025;document.getElementById('visitors').textContent=(lv.annual_visitors/1e6).toFixed(1)+'M';
         const casinoCount=fmt.format(context.ngcb_fy2025.strip_area_casino_count);
