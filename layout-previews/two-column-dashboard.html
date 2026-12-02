@@ -69,6 +69,7 @@
     body.layout-two-column-dashboard #map{position:absolute;left:0;top:0;right:322px;bottom:0;width:auto;height:auto}
     body.layout-two-column-dashboard .dashboard-inspector{position:absolute;right:0;top:0;bottom:0;width:312px;overflow:auto;padding:14px;background:#fafaf7;border-left:1px solid #dfe1dc;z-index:520}
     body.layout-two-column-dashboard .dashboard-inspector .gambling-panel{margin:0}
+    body.layout-two-column-dashboard .dashboard-inspector .map-key{position:relative;right:auto;bottom:auto;margin-top:12px;max-width:none}
     body.layout-two-column-dashboard .dashboard-inspector .gambling-panel-body{max-height:68vh}
     body.layout-two-column-dashboard .map-status{max-width:min(430px,calc(100% - 350px))}
     body.layout-two-column-dashboard .map-tools{right:330px}
@@ -81,7 +82,6 @@
       body.layout-two-column-dashboard aside#sidebar{left:10px;top:72px;bottom:12px;width:min(280px,calc(100% - 20px))}
       body.layout-two-column-dashboard .dashboard-inspector{right:8px;top:118px;bottom:8px;width:min(290px,calc(100% - 16px));border:1px solid #dfe1dc;border-radius:12px;box-shadow:0 10px 26px rgba(24,35,48,.17)}
       body.layout-two-column-dashboard .map-tools{right:8px;top:58px}
-      body.layout-two-column-dashboard .map-key{display:none}
     }
 
   </style>
@@ -126,7 +126,7 @@
       <div class="loading" id="loading"><div class="loading-card">Loading the map and data…</div></div>
       <div class="map-status" id="map-status"><b>2024 state map</b> · commercial gaming revenue per resident · air arrivals 2025</div>
       <div class="map-tools"><button class="map-tool mobile-menu" id="menu-button" aria-label="Toggle information panel">☰ Layers & data</button><button class="map-tool" id="reset-button">Reset view</button></div>
-      <div class="map-key" id="map-key"><b>What you’re seeing</b></div><aside class="dashboard-inspector" id="dashboard-inspector"><details class="gambling-panel" id="gambling-statistics">
+      <aside class="dashboard-inspector" id="dashboard-inspector"><details class="gambling-panel" id="gambling-statistics">
         <summary><span><b>Gambling statistics</b><small>Visitor surveys · U.S. research · gaming markets</small></span></summary>
         <div class="gambling-panel-body">
           <section class="stats-group">
@@ -207,7 +207,7 @@
             <p class="profile-note">The counts are not unique visitors or all travel to Vegas. Routes are great-circle connections, not flight paths.</p>
           </section>
         </div>
-      </details></aside>
+      </details><div class="map-key" id="map-key"><b>What you’re seeing</b></div></aside>
     </main>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

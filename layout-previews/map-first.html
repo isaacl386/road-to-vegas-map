@@ -70,18 +70,17 @@
     body.layout-map-first .intro h2{font-size:22px}
     body.layout-map-first .intro p{font-size:11px}
     body.layout-map-first .section{padding:11px 0}
-    body.layout-map-first #floating-stats{position:absolute;right:14px;bottom:14px;width:min(320px,calc(100% - 346px));z-index:610}
-    body.layout-map-first #floating-stats .gambling-panel{margin:0;box-shadow:0 10px 26px rgba(24,35,48,.2)}
+    body.layout-map-first .floating-stats{position:absolute;right:14px;bottom:14px;width:min(320px,calc(100% - 346px));z-index:610}
+    body.layout-map-first .floating-stats .gambling-panel{margin:0;box-shadow:0 10px 26px rgba(24,35,48,.2)}
     body.layout-map-first .gambling-panel-body{max-height:54vh}
     body.layout-map-first .map-status{left:346px;top:14px}
     body.layout-map-first .map-tools{right:14px;top:14px}
-    body.layout-map-first .map-key{right:346px;bottom:14px}
+    body.layout-map-first aside .map-key{position:static;right:auto;bottom:auto;margin-top:12px;max-width:none}
     @media(max-width:650px){
       body.layout-map-first aside#sidebar{left:8px;top:72px;width:min(300px,calc(100% - 16px));max-height:calc(100% - 82px);padding:12px}
       body.layout-map-first .map-status{left:8px;top:9px}
       body.layout-map-first .map-tools{right:8px;top:58px}
-      body.layout-map-first #floating-stats{right:8px;bottom:8px;width:min(270px,calc(100% - 16px))}
-      body.layout-map-first .map-key{display:none}
+      body.layout-map-first .floating-stats{right:8px;bottom:8px;width:min(270px,calc(100% - 16px))}
     }
 
   </style>
@@ -116,6 +115,7 @@
         <div class="search-wrap"><input id="search" class="searchbox" type="search" placeholder="Try Nevada, Pennsylvania, Phoenix, or Denver" autocomplete="off"><div id="search-results" class="search-results"></div></div>
       </section>
 
+      <div class="map-key" id="map-key"><b>What you’re seeing</b></div>
       <div class="footer-credit">
         <b>Map by Isaac Linford</b><br>
         State gambling-law categories: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. State revenue: <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA State of the States 2025</a>. State population: <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv" target="_blank" rel="noopener">U.S. Census Bureau Vintage 2024</a>. Vegas visitor and air-market data: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Basemap: CARTO / OpenStreetMap.
@@ -126,7 +126,7 @@
       <div class="loading" id="loading"><div class="loading-card">Loading the map and data…</div></div>
       <div class="map-status" id="map-status"><b>2024 state map</b> · commercial gaming revenue per resident · air arrivals 2025</div>
       <div class="map-tools"><button class="map-tool mobile-menu" id="menu-button" aria-label="Toggle information panel">☰ Layers & data</button><button class="map-tool" id="reset-button">Reset view</button></div>
-      <div class="map-key" id="map-key"><b>What you’re seeing</b></div><div class="floating-stats"><details class="gambling-panel" id="gambling-statistics">
+      <div class="floating-stats"><details class="gambling-panel" id="gambling-statistics">
         <summary><span><b>Gambling statistics</b><small>Visitor surveys · U.S. research · gaming markets</small></span></summary>
         <div class="gambling-panel-body">
           <section class="stats-group">
