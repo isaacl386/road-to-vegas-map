@@ -74,6 +74,13 @@
 
       <section class="section">
         <div class="section-head"><h3>Find a place or market</h3></div>
+        <div class="control-row" style="margin-bottom:8px">
+          <label for="selection-mode">Select on map</label>
+          <select id="selection-mode">
+            <option value="all">All visible features</option>
+            <option value="air">Air arrivals only</option>
+          </select>
+        </div>
         <div class="search-wrap"><input id="search" class="searchbox" type="search" placeholder="Try Phoenix, Denver, or Salt Lake City" autocomplete="off"><div id="search-results" class="search-results"></div></div>
       </section>
 
@@ -133,6 +140,9 @@
     const vegas=[36.08336,-115.15182];
     let places=[], routes=[], states=[], context={};
     let cityLayer,routeLayer,stateLayer,vegasLayer,cityLookup=[],routeLookup=[];
+    const selectionMode=document.getElementById('selection-mode');
+    const searchInput=document.getElementById('search');
+    const airArrivalsOnly=()=>selectionMode.value==='air';
 
     function popupCity(p){
       return `<div class="popup-title">${esc(p.NAME)}, ${esc(p.STATE)}</div><div class="popup-row"><span>2025 population estimate</span><b>${p.POP2025==null?'Not available':fmt.format(p.POP2025)}</b></div><div class="popup-note">Counts residents within this Census place. For cities, that means within city limits. The wider metro area has a separate estimate.</div><div class="popup-tag">U.S. Census Bureau · July 1, 2025</div>`;
@@ -172,6 +182,7 @@
     ];
     function drawRoutes(){
       const lines=[], originPoints=[];
+      const markersByFeature=new Map();
       const sortedRoutes=[...routes.features].sort((a,b)=>a.properties.arrivals_2025-b.properties.arrivals_2025);
       sortedRoutes.forEach(f=>{
         const p=f.properties, [lon,lat]=f.geometry.coordinates;
@@ -181,10 +192,11 @@
         line.bindPopup(routePopup(p)); lines.push(line);
         const point=L.circleMarker([lat,lon],{radius:Math.max(3,Math.min(8,2.4+Math.log10(p.arrivals_2025)*.55)),color:'#216d80',weight:1,fillColor:'#42a4b6',fillOpacity:.9});
         point.bindPopup(routePopup(p)); originPoints.push(point);
+        markersByFeature.set(f,point);
       });
       routeLayer=L.featureGroup([...lines,...originPoints]);
       if(document.getElementById('toggle-routes').checked) routeLayer.addTo(map);
-      routeLookup=routes.features.map(f=>({label:f.properties.market,state:f.properties.state,kind:'market',feature:f}));
+      routeLookup=routes.features.map(f=>({label:f.properties.market,state:f.properties.state,kind:'market',feature:f,marker:markersByFeature.get(f)}));
     }
     const legalNames={commercial_casinos:'Commercial casinos',tribal_gaming:'Tribal gaming',online_sports_betting:'Online sports betting',retail_sports_betting:'Retail sports betting',online_casino:'Online casino gaming',lottery:'Lottery'};
     function statusLabel(s){return (s||'unknown').replaceAll('_',' ').replace(/^./,x=>x.toUpperCase())}
@@ -196,7 +208,7 @@
     function legalColor(status){return ({operational:'#72b59d',limited:'#edc064',contested:'#e38f60',prohibited:'#d78176',legal_prelaunch:'#96b9cf',not_authorized:'#d3d6d1',repealed:'#cbc9c2'})[status]||'#d9dbd5'}
     function drawStates(){
       if(stateLayer) map.removeLayer(stateLayer);
-      stateLayer=L.geoJSON(states,{style:f=>({color:'#ffffff',weight:1.1,opacity:.95,fillColor:legalColor(f.properties.legal.commercial_casinos?.status),fillOpacity:.69}),onEachFeature:(f,l)=>l.bindPopup(statePopup(f.properties)).on({mouseover:e=>e.target.setStyle({weight:2,color:'#33424b',fillOpacity:.86}),mouseout:e=>stateLayer.resetStyle(e.target)})});
+      stateLayer=L.geoJSON(states,{style:f=>({color:'#ffffff',weight:1.1,opacity:.95,fillColor:legalColor(f.properties.legal.commercial_casinos?.status),fillOpacity:.69}),onEachFeature:(f,l)=>l.bindPopup(statePopup(f.properties)).on({mouseover:e=>e.target.setStyle({weight:2,color:'#33424b',fillOpacity:.86}),mouseout:e=>e.target.setStyle({weight:1.1,color:'#ffffff',fillOpacity:.69})})});
       if(document.getElementById('toggle-laws').checked) stateLayer.addTo(map);
       stateLayer.bringToBack();
       if(routeLayer) routeLayer.bringToFront();
@@ -205,6 +217,10 @@
     function syncLayers(){
       const toggle=(id,layer)=>{if(!layer)return;if(document.getElementById(id).checked){if(!map.hasLayer(layer))layer.addTo(map)}else if(map.hasLayer(layer))map.removeLayer(layer)};
       toggle('toggle-cities',cityLayer);toggle('toggle-routes',routeLayer);toggle('toggle-laws',stateLayer);
+      const selectOtherFeatures=!airArrivalsOnly();
+      cityLayer?.eachLayer(layer=>{layer.options.interactive=selectOtherFeatures});
+      stateLayer?.eachLayer(layer=>{layer.options.interactive=selectOtherFeatures});
+      if(vegasLayer)vegasLayer.options.interactive=selectOtherFeatures;
       if(stateLayer&&cityLayer&&routeLayer){stateLayer.bringToBack();if(routeLayer&&map.hasLayer(routeLayer))routeLayer.bringToFront();if(cityLayer&&map.hasLayer(cityLayer))cityLayer.bringToFront()}
       updateKey();
     }
@@ -224,14 +240,21 @@
     function searchItems(q){
       const el=document.getElementById('search-results');
       if(!q.trim()){el.classList.remove('open');el.innerHTML='';return}
-      const query=q.toLowerCase(), items=[...routeLookup,...cityLookup].filter(x=>`${x.label} ${x.state}`.toLowerCase().includes(query)).slice(0,12);
-      el.innerHTML=items.length?items.map((x,i)=>`<button class="search-item" data-index="${i}">${esc(x.label)}<small>${x.kind==='market'?'air market':'city'}, ${esc(x.state)}</small></button>`).join(''):'<div class="search-item">No matching city or market</div>';
+      const query=q.trim().toLowerCase();
+      const candidates=airArrivalsOnly()?routeLookup:[...routeLookup,...cityLookup];
+      const items=candidates.filter(x=>`${x.label} ${x.state}`.toLowerCase().includes(query)).slice(0,12);
+      el.innerHTML=items.length?items.map((x,i)=>`<button class="search-item" data-index="${i}">${esc(x.label)}<small>${x.kind==='market'?'air market':'city'}, ${esc(x.state)}</small></button>`).join(''):`<div class="search-item">${airArrivalsOnly()?'No matching air market':'No matching city or market'}</div>`;
       el.classList.add('open');
       el.querySelectorAll('button').forEach((button,i)=>button.addEventListener('click',()=>{
         const item=items[i];el.classList.remove('open');document.getElementById('search').value=item.label;
         if(item.kind==='market'){
-          const f=item.feature,p=f.properties;map.setView([f.geometry.coordinates[1],f.geometry.coordinates[0]],7,{animate:true});
-          const layer=routeLayer.getLayers().find(l=>l.getPopup()?.getContent()?.includes(esc(p.market)));layer?.openPopup();
+          const routesToggle=document.getElementById('toggle-routes');
+          if(!routesToggle.checked){
+            routesToggle.checked=true;
+            syncLayers();
+          }
+          map.setView(item.marker.getLatLng(),7,{animate:true});
+          item.marker.openPopup();
         }else{
           const [lon,lat]=item.feature.geometry.coordinates;map.setView([lat,lon],8,{animate:true});
           const lyr=cityLayer.getLayers().find(l=>l.getPopup()?.getContent()?.includes(esc(item.label))&&l.getPopup()?.getContent()?.includes(esc(item.state)));lyr?.openPopup();
@@ -254,7 +277,17 @@
     }
     document.querySelectorAll('#toggle-cities,#toggle-routes,#toggle-laws').forEach(x=>x.addEventListener('change',syncLayers));
     document.getElementById('pop-filter').addEventListener('change',e=>{drawCities(Number(e.target.value));syncLayers()});
-    document.getElementById('search').addEventListener('input',e=>searchItems(e.target.value));
+    selectionMode.addEventListener('change',()=>{
+      const onlyAir=airArrivalsOnly();
+      const routesToggle=document.getElementById('toggle-routes');
+      if(onlyAir)routesToggle.checked=true;
+      routesToggle.disabled=onlyAir;
+      map.closePopup();
+      searchInput.placeholder=onlyAir?'Find an air market':'Try Phoenix, Denver, or Salt Lake City';
+      syncLayers();
+      searchItems(searchInput.value);
+    });
+    searchInput.addEventListener('input',e=>searchItems(e.target.value));
     document.getElementById('reset-button').addEventListener('click',()=>map.setView([39.4,-98.5],4));
     document.getElementById('menu-button').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
     document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))document.getElementById('search-results').classList.remove('open')});
