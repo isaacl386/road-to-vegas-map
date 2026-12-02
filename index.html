@@ -21,10 +21,10 @@
     .source-note{margin-top:12px;padding:10px 11px;border-radius:10px;background:#fff4d9;color:#6c521e;font-size:11px;line-height:1.45;border:1px solid #f1dfb7}
     .section{border-top:1px solid var(--line);padding:15px 0 14px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section-head h3{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#46515d;margin:0;font-weight:800}.section-head span{font-size:10px;color:#89929a}
     .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;min-height:72px}.stat .value{font:700 22px/1 Georgia,serif;color:#17202c}.stat .label{font-size:10px;color:#77818a;margin-top:7px;line-height:1.3}.stat.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:58px}.stat.wide .value{font-size:19px}.stat.wide .label{max-width:150px;text-align:right;margin:0}
-    .layer-list{display:grid;gap:8px}.layer-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.15s}.layer-option:hover{border-color:#b5c1c5}.layer-option input{margin:2px 0 0;accent-color:#267e8f}.layer-option strong{font-size:12px;display:block}.layer-option small{display:block;color:#7d8790;font-size:10px;margin-top:3px;line-height:1.35}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.dot.city{background:#d79a2d}.dot.flow{background:#338da3}.dot.state{background:#46a184}.dot.rate{background:#8c6cb5}
+    .layer-list{display:grid;gap:8px}.layer-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.15s}.layer-option:hover{border-color:#b5c1c5}.layer-option input{margin:2px 0 0;accent-color:#267e8f}.layer-option strong{font-size:12px;display:block}.layer-option small{display:block;color:#7d8790;font-size:10px;margin-top:3px;line-height:1.35}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.dot.city{background:#d79a2d}.dot.flow{background:#338da3}.dot.state{background:#46a184}
     .control-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:10px;font-size:11px;color:#53606b}.control-row select{border:1px solid #d7dbd9;border-radius:8px;background:white;padding:7px 8px;color:var(--ink);font:inherit;max-width:168px}
     .searchbox{width:100%;border:1px solid #d7dbd9;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px;background:white;outline:none}.searchbox:focus{border-color:#4e99a6;box-shadow:0 0 0 3px rgba(64,142,159,.12)}.search-wrap{position:relative}.search-results{display:none;position:absolute;left:0;right:0;top:40px;background:white;border:1px solid #d7dbd9;border-radius:9px;box-shadow:var(--shadow);z-index:800;max-height:230px;overflow:auto}.search-results.open{display:block}.search-item{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 11px;font:inherit;cursor:pointer;color:var(--ink)}.search-item:hover{background:#f4f5f1}.search-item small{color:#7d8790;margin-left:5px}
-    .callout{border-radius:11px;background:#f0f2f2;padding:11px 12px;font-size:11px;line-height:1.5;color:#52606b}.callout b{color:#273642}.age-chart{display:grid;gap:6px}.age-row{display:grid;grid-template-columns:49px 1fr 30px;align-items:center;gap:7px;font-size:10px;color:#66717c}.bar-track{height:8px;border-radius:99px;background:#e8e8e2;overflow:hidden}.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#a382bf,#6e5792)}.age-row b{font-size:10px;text-align:right;color:#4c3a67}.profile-note{font-size:10px;line-height:1.45;color:#818a91;margin:8px 0 0}
+    .callout{border-radius:11px;background:#f0f2f2;padding:11px 12px;font-size:11px;line-height:1.5;color:#52606b}.callout b{color:#273642}.profile-note{font-size:10px;line-height:1.45;color:#818a91;margin:8px 0 0}
     .legend{display:grid;gap:6px;font-size:10px;color:#5c6871}.legend-row{display:flex;align-items:center;gap:7px}.swatch{width:14px;height:11px;border:1px solid rgba(0,0,0,.12);border-radius:3px}.legal-operational{background:#74b69f}.legal-limited{background:#efc165}.legal-contested{background:#e79262}.legal-prohibited{background:#d68177}.legal-none{background:#d6d8d2}
     .footer-credit{font-size:10px;color:#818a91;line-height:1.55;padding-top:13px;border-top:1px solid var(--line)}.footer-credit a{color:#526c75;text-decoration:none}.footer-credit a:hover{text-decoration:underline}
     main{height:100%;min-width:0;position:relative;background:#e8ecea}#map{height:100%;width:100%;background:#e8ecea}.leaflet-container{font-family:inherit}.leaflet-control-attribution{font-size:9px!important}
@@ -48,14 +48,14 @@
         <div class="eyebrow">A spatial story</div>
         <h2>Who comes to Vegas — and why?</h2>
         <p>Trace major U.S. air-origin markets to Las Vegas, explore city populations, and compare state gambling laws with national gambling behavior.</p>
-        <div class="source-note"><b>Read the rates carefully.</b> Public surveys report gambling participation nationally or by state, not consistently by city. The 73% figure below is a U.S. adult benchmark, not a city estimate.</div>
+        <div class="source-note"><b>Different groups and time periods.</b> The Las Vegas survey describes visitors during their stay. The online sports betting survey describes U.S. adults over the previous 12 months.</div>
       </div>
 
       <section class="section">
         <div class="section-head"><h3>Las Vegas · 2025</h3><span>visitor survey</span></div>
         <div class="stats">
           <div class="stat"><div class="value" id="visitors">38.5M</div><div class="label">annual visitors to Las Vegas</div></div>
-          <div class="stat"><div class="value" id="vegas-gamble">81%</div><div class="label">gambled during their stay</div></div>
+          <div class="stat"><div class="value" id="vegas-gamble">81%</div><div class="label">of surveyed visitors gambled during their stay</div></div>
           <div class="stat"><div class="value" id="budget">$849</div><div class="label">average gaming budget among gamblers</div></div>
           <div class="stat"><div class="value" id="vacation">49%</div><div class="label">came primarily for vacation or pleasure</div></div>
         </div>
@@ -66,9 +66,8 @@
         <div class="section-head"><h3>Map layers</h3><span>toggle on / off</span></div>
         <div class="layer-list">
           <label class="layer-option"><input type="checkbox" id="toggle-cities" checked><span><strong><i class="dot city"></i>U.S. city populations</strong><small>2025 estimates for individual Census places with 5,000+ residents. Each point covers one place.</small></span></label>
-          <label class="layer-option"><input type="checkbox" id="toggle-routes" checked><span><strong><i class="dot flow"></i>Vegas air-origin markets</strong><small>Top direct-air markets; line width follows 2025 arriving passengers.</small></span></label>
+          <label class="layer-option"><input type="checkbox" id="toggle-routes" checked><span><strong><i class="dot flow"></i>Vegas air-origin markets</strong><small>Darker blue lines show more direct-air passenger arrivals in 2025.</small></span></label>
           <label class="layer-option"><input type="checkbox" id="toggle-laws"><span><strong><i class="dot state"></i>State gambling laws</strong><small>Commercial casino status, with tribal, sports, lottery, and online-casino details in popups.</small></span></label>
-          <label class="layer-option"><input type="checkbox" id="toggle-rate"><span><strong><i class="dot rate"></i>Who gambles? · national profile</strong><small>U.S. adult past-year participation benchmark and age pattern.</small></span></label>
         </div>
         <div class="control-row"><label for="pop-filter">Show places with population</label><select id="pop-filter"><option value="5000">5,000+</option><option value="25000" selected>25,000+</option><option value="100000">100,000+</option></select></div>
       </section>
@@ -78,11 +77,15 @@
         <div class="search-wrap"><input id="search" class="searchbox" type="search" placeholder="Try Phoenix, Denver, or Salt Lake City" autocomplete="off"><div id="search-results" class="search-results"></div></div>
       </section>
 
-      <section class="section" id="rate-panel" hidden>
-        <div class="section-head"><h3>Who gambles?</h3><span>NCPG · 2021</span></div>
-        <div class="stat wide"><div class="value">73%</div><div class="label">of U.S. adults reported at least one gambling activity in the previous year</div></div>
-        <div class="age-chart" id="age-chart" style="margin-top:12px"></div>
-        <p class="profile-note">This national survey measures adults and 14 gambling activities. It does not provide a comparable gambling percentage for each city.</p>
+      <section class="section">
+        <div class="section-head"><h3>Online sports betting in the U.S.</h3><span>Pew · 2025</span></div>
+        <p class="profile-note">Share who placed an online sports bet in the previous 12 months.</p>
+        <div class="stats">
+          <div class="stat"><div class="value">10%</div><div class="label">all U.S. adults</div></div>
+          <div class="stat"><div class="value">17%</div><div class="label">adults ages 18–29</div></div>
+          <div class="stat"><div class="value">21%</div><div class="label">men ages 18–29</div></div>
+          <div class="stat"><div class="value">16%</div><div class="label">women ages 18–29</div></div>
+        </div>
       </section>
 
       <section class="section">
@@ -105,7 +108,7 @@
 
       <div class="footer-credit">
         <b>Map by Isaac Linford</b><br>
-        QGIS place centroids: U.S. Census Bureau 2025 Cartographic Boundary files (EPSG:4326). Population: Census Vintage 2025 estimates. Visitor origins and profile: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Gambling participation: <a href="https://www.ncpgambling.org/training/ngage-survey/download-ngage-2-national-report/" target="_blank" rel="noopener">NCPG NGAGE 2.0</a>. Legal status: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. Airport coordinates: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Basemap: OpenStreetMap contributors.
+        QGIS place centroids: U.S. Census Bureau 2025 Cartographic Boundary files (EPSG:4326). Population: Census Vintage 2025 estimates. Visitor origins and profile: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Online sports betting: <a href="https://www.pewresearch.org/short-reads/2025/10/02/americans-increasingly-see-legal-sports-betting-as-a-bad-thing-for-society-and-sports/" target="_blank" rel="noopener">Pew Research Center</a>. Legal status: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. Airport coordinates: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Basemap: OpenStreetMap contributors.
       </div>
     </aside>
     <main>
@@ -132,8 +135,7 @@
     let cityLayer,routeLayer,stateLayer,vegasLayer,cityLookup=[],routeLookup=[];
 
     function popupCity(p){
-      const stateRate='Not published at city level';
-      return `<div class="popup-title">${esc(p.NAME)}, ${esc(p.STATE)}</div><div class="popup-row"><span>2025 population estimate</span><b>${p.POP2025==null?'Not available':fmt.format(p.POP2025)}</b></div><div class="popup-note">Counts residents within this Census place. For cities, that means within city limits. The wider metro area has a separate estimate.</div><div class="popup-row"><span>Past-year gambling</span><b>${stateRate}</b></div><div class="popup-note">City estimates do not include a local gambling survey. U.S. adult benchmark: 73% in the 2021 NCPG survey; this national rate should not be treated as this city’s rate.</div><div class="popup-tag">U.S. Census Bureau · July 1, 2025</div>`;
+      return `<div class="popup-title">${esc(p.NAME)}, ${esc(p.STATE)}</div><div class="popup-row"><span>2025 population estimate</span><b>${p.POP2025==null?'Not available':fmt.format(p.POP2025)}</b></div><div class="popup-note">Counts residents within this Census place. For cities, that means within city limits. The wider metro area has a separate estimate.</div><div class="popup-tag">U.S. Census Bureau · July 1, 2025</div>`;
     }
     function cityRadius(pop){return Math.max(2.3,Math.min(8.3,2.1+Math.log10(Math.max(1,pop||1))*0.68))}
     function drawCities(min=25000){
@@ -162,17 +164,25 @@
       return out;
     }
     function routePopup(p){return `<div class="popup-title">${esc(p.market)} → Las Vegas</div><div class="popup-row"><span>Arriving passengers, 2025</span><b>${fmt.format(p.arrivals_2025)}</b></div><div class="popup-row"><span>Share of U.S. direct-air arrivals</span><b>${p.share_of_us_direct_air_pct}%</b></div><div class="popup-row"><span>Origin airport</span><b>${esc(p.airport)} · ${esc(p.anchor_city)}, ${esc(p.state)}</b></div>${p.city_population_2025?`<div class="popup-row"><span>Anchor city population</span><b>${fmt.format(p.city_population_2025)}</b></div>`:''}<div class="popup-note">The count represents sampled direct-air passenger arrivals for this metro market, not unique travelers or total visitors. The line is a great-circle connection, not an observed flight path.</div><div class="popup-tag">LVCVA 2025 · U.S. DOT / Diio</div>`}
+    const routeBands = [
+      {min:0, color:'#85bce5', label:'Under 150,000'},
+      {min:150000, color:'#529bce', label:'150,000–399,999'},
+      {min:400000, color:'#256ca8', label:'400,000–749,999'},
+      {min:750000, color:'#103d72', label:'750,000+'}
+    ];
     function drawRoutes(){
-      const routeFeatures=[];
-      routes.features.forEach(f=>{
+      const lines=[], originPoints=[];
+      const sortedRoutes=[...routes.features].sort((a,b)=>a.properties.arrivals_2025-b.properties.arrivals_2025);
+      sortedRoutes.forEach(f=>{
         const p=f.properties, [lon,lat]=f.geometry.coordinates;
         const weight=Math.max(1.3,Math.min(5.1,1+Math.log10(p.arrivals_2025)*0.55));
-        const line=L.polyline(greatCircle([lon,lat],[-115.151817,36.083361]),{color:'#2b879b',weight,opacity:.42,interactive:true});
-        line.bindPopup(routePopup(p)); routeFeatures.push(line);
+        const band=routeBands.findLast(b=>p.arrivals_2025>=b.min);
+        const line=L.polyline(greatCircle([lon,lat],[-115.151817,36.083361]),{color:band.color,weight,opacity:.8,interactive:true});
+        line.bindPopup(routePopup(p)); lines.push(line);
         const point=L.circleMarker([lat,lon],{radius:Math.max(3,Math.min(8,2.4+Math.log10(p.arrivals_2025)*.55)),color:'#216d80',weight:1,fillColor:'#42a4b6',fillOpacity:.9});
-        point.bindPopup(routePopup(p)); routeFeatures.push(point);
+        point.bindPopup(routePopup(p)); originPoints.push(point);
       });
-      routeLayer=L.featureGroup(routeFeatures);
+      routeLayer=L.featureGroup([...lines,...originPoints]);
       if(document.getElementById('toggle-routes').checked) routeLayer.addTo(map);
       routeLookup=routes.features.map(f=>({label:f.properties.market,state:f.properties.state,kind:'market',feature:f}));
     }
@@ -195,21 +205,21 @@
     function syncLayers(){
       const toggle=(id,layer)=>{if(!layer)return;if(document.getElementById(id).checked){if(!map.hasLayer(layer))layer.addTo(map)}else if(map.hasLayer(layer))map.removeLayer(layer)};
       toggle('toggle-cities',cityLayer);toggle('toggle-routes',routeLayer);toggle('toggle-laws',stateLayer);
-      document.getElementById('rate-panel').hidden=!document.getElementById('toggle-rate').checked;
       if(stateLayer&&cityLayer&&routeLayer){stateLayer.bringToBack();if(routeLayer&&map.hasLayer(routeLayer))routeLayer.bringToFront();if(cityLayer&&map.hasLayer(cityLayer))cityLayer.bringToFront()}
       updateKey();
     }
     function updateKey(){
       const parts=[];
-      if(document.getElementById('toggle-routes').checked)parts.push('<div><i class="key-line"></i>air-origin connection</div>');
+      if(document.getElementById('toggle-routes').checked){
+        parts.push('<div>2025 direct-air arrivals</div>');
+        for(const {color,label} of routeBands){
+          parts.push(`<div><i class="key-line" style="border-color:${color}"></i>${label}</div>`);
+        }
+      }
       if(document.getElementById('toggle-cities').checked)parts.push('<div><i class="key-circle"></i>city population point</div>');
       if(document.getElementById('toggle-laws').checked)parts.push('<div><i class="swatch legal-operational"></i>commercial casino status</div>');
       parts.push('<div><i class="key-outline"></i>Las Vegas destination</div>');
       document.getElementById('map-key').innerHTML='<b>What you’re seeing</b>'+parts.join('');
-    }
-    function buildAgeChart(){
-      const data=context.ncpg_2021.age_groups||[];
-      document.getElementById('age-chart').innerHTML=data.map(x=>`<div class="age-row"><span>${esc(x.age)}</span><div class="bar-track"><div class="bar" style="width:${x.pct}%"></div></div><b>${x.pct}%</b></div>`).join('');
     }
     function searchItems(q){
       const el=document.getElementById('search-results');
@@ -235,14 +245,14 @@
         const lv=context.lvcva_2025;document.getElementById('visitors').textContent=(lv.annual_visitors/1e6).toFixed(1)+'M';
         document.getElementById('vegas-gamble').textContent=lv.visitor_gambled_pct+'%';document.getElementById('budget').textContent='$'+Math.round(lv.average_gaming_budget_usd);document.getElementById('vacation').textContent=lv.vacation_pleasure_primary_trip_pct+'%';
         document.getElementById('market-total').textContent=(context.air_markets.displayed_top_markets_total/1e6).toFixed(1)+'M';
-        buildAgeChart();drawCities(Number(document.getElementById('pop-filter').value));drawRoutes();
+        drawCities(Number(document.getElementById('pop-filter').value));drawRoutes();
         vegasLayer=L.circleMarker([36.083361,-115.151817],{radius:10,color:'#155d77',weight:3,fillColor:'#efb744',fillOpacity:1}).addTo(map);
         vegasLayer.bindPopup(`<div class="popup-title">Las Vegas, Nevada</div><div class="popup-row"><span>Annual visitors, 2025</span><b>${fmt.format(lv.annual_visitors)}</b></div><div class="popup-row"><span>Visitors who gambled during stay</span><b>${lv.visitor_gambled_pct}%</b></div><div class="popup-row"><span>Average gaming budget among gamblers</span><b>$${lv.average_gaming_budget_usd.toFixed(2)}</b></div><div class="popup-note">Tourism-wide figures; the map does not attribute every visitor or dollar to gambling.</div><div class="popup-tag">LVCVA Visitor Profile · 2025</div>`);
         drawStates();syncLayers();
         document.getElementById('loading').classList.add('hidden');
       }catch(e){document.querySelector('#loading .loading-card').textContent=`Map data could not load: ${e.message}. Check the data files and reload.`;console.error(e)}
     }
-    document.querySelectorAll('#toggle-cities,#toggle-routes,#toggle-laws,#toggle-rate').forEach(x=>x.addEventListener('change',syncLayers));
+    document.querySelectorAll('#toggle-cities,#toggle-routes,#toggle-laws').forEach(x=>x.addEventListener('change',syncLayers));
     document.getElementById('pop-filter').addEventListener('change',e=>{drawCities(Number(e.target.value));syncLayers()});
     document.getElementById('search').addEventListener('input',e=>searchItems(e.target.value));
     document.getElementById('reset-button').addEventListener('click',()=>map.setView([39.4,-98.5],4));
