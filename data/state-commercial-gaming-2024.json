@@ -1,0 +1,424 @@
+{
+  "year": 2024,
+  "sources": {
+    "commercial_gaming_revenue": "https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf",
+    "population": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv"
+  },
+  "definition": "Commercial gaming revenue is AGA-reported state gaming revenue after winnings are paid to patrons, not operator profit. It covers commercial casino gaming, sports betting and iGaming as reported by state regulators; categories and accounting vary by state.",
+  "method": "Revenue per resident = AGA 2024 commercial gaming revenue / Census Vintage 2024 July 1 resident population. This is statewide market revenue per resident-equivalent, not a measure of residents’ personal spending or losses.",
+  "scope_notes": [
+    "Revenue includes play and wagering by visitors and nonresidents; it is not attributed to state residents.",
+    "AGA excludes tribal gaming and most noncommercial gaming from its state totals; Nevada has a stated exception for some restricted gaming locations.",
+    "States absent from AGA’s 2024 commercial-gaming table have null revenue and per-resident values, not zero."
+  ],
+  "states": [
+    {
+      "state": "KY",
+      "name": "Kentucky",
+      "population_2024": 4588372,
+      "commercial_gaming_revenue_2024_usd": 278100000,
+      "revenue_per_resident_2024_usd": 60.61,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "NV",
+      "name": "Nevada",
+      "population_2024": 3267467,
+      "commercial_gaming_revenue_2024_usd": 15606400000,
+      "revenue_per_resident_2024_usd": 4776.3,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "population_2024": 5957493,
+      "commercial_gaming_revenue_2024_usd": 1585900000,
+      "revenue_per_resident_2024_usd": 266.2,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "AZ",
+      "name": "Arizona",
+      "population_2024": 7582384,
+      "commercial_gaming_revenue_2024_usd": 707700000,
+      "revenue_per_resident_2024_usd": 93.33,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "WY",
+      "name": "Wyoming",
+      "population_2024": 587618,
+      "commercial_gaming_revenue_2024_usd": 22800000,
+      "revenue_per_resident_2024_usd": 38.8,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "NC",
+      "name": "North Carolina",
+      "population_2024": 11046024,
+      "commercial_gaming_revenue_2024_usd": 583600000,
+      "revenue_per_resident_2024_usd": 52.83,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "AR",
+      "name": "Arkansas",
+      "population_2024": 3088354,
+      "commercial_gaming_revenue_2024_usd": 720400000,
+      "revenue_per_resident_2024_usd": 233.26,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "NJ",
+      "name": "New Jersey",
+      "population_2024": 9500851,
+      "commercial_gaming_revenue_2024_usd": 6299300000,
+      "revenue_per_resident_2024_usd": 663.02,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "OH",
+      "name": "Ohio",
+      "population_2024": 11883304,
+      "commercial_gaming_revenue_2024_usd": 3290900000,
+      "revenue_per_resident_2024_usd": 276.93,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "IL",
+      "name": "Illinois",
+      "population_2024": 12710158,
+      "commercial_gaming_revenue_2024_usd": 2922300000,
+      "revenue_per_resident_2024_usd": 229.92,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "AL",
+      "name": "Alabama",
+      "population_2024": 5157699,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "IA",
+      "name": "Iowa",
+      "population_2024": 3241488,
+      "commercial_gaming_revenue_2024_usd": 1912200000,
+      "revenue_per_resident_2024_usd": 589.91,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MO",
+      "name": "Missouri",
+      "population_2024": 6245466,
+      "commercial_gaming_revenue_2024_usd": 1879800000,
+      "revenue_per_resident_2024_usd": 300.99,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "ND",
+      "name": "North Dakota",
+      "population_2024": 796568,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "AK",
+      "name": "Alaska",
+      "population_2024": 740133,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "DE",
+      "name": "Delaware",
+      "population_2024": 1051917,
+      "commercial_gaming_revenue_2024_usd": 554500000,
+      "revenue_per_resident_2024_usd": 527.13,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "TN",
+      "name": "Tennessee",
+      "population_2024": 7227750,
+      "commercial_gaming_revenue_2024_usd": 573300000,
+      "revenue_per_resident_2024_usd": 79.32,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "population_2024": 4272371,
+      "commercial_gaming_revenue_2024_usd": 80100000,
+      "revenue_per_resident_2024_usd": 18.75,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "VT",
+      "name": "Vermont",
+      "population_2024": 648493,
+      "commercial_gaming_revenue_2024_usd": 21900000,
+      "revenue_per_resident_2024_usd": 33.77,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "NM",
+      "name": "New Mexico",
+      "population_2024": 2130256,
+      "commercial_gaming_revenue_2024_usd": 261400000,
+      "revenue_per_resident_2024_usd": 122.71,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "population_2024": 19867248,
+      "commercial_gaming_revenue_2024_usd": 5170300000,
+      "revenue_per_resident_2024_usd": 260.24,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "SD",
+      "name": "South Dakota",
+      "population_2024": 924669,
+      "commercial_gaming_revenue_2024_usd": 151900000,
+      "revenue_per_resident_2024_usd": 164.28,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "ID",
+      "name": "Idaho",
+      "population_2024": 2001619,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "DC",
+      "name": "District of Columbia",
+      "population_2024": 702250,
+      "commercial_gaming_revenue_2024_usd": 53740000,
+      "revenue_per_resident_2024_usd": 76.53,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "OK",
+      "name": "Oklahoma",
+      "population_2024": 4095393,
+      "commercial_gaming_revenue_2024_usd": 153000000,
+      "revenue_per_resident_2024_usd": 37.36,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "WA",
+      "name": "Washington",
+      "population_2024": 7958180,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "MS",
+      "name": "Mississippi",
+      "population_2024": 2943045,
+      "commercial_gaming_revenue_2024_usd": 2433800000,
+      "revenue_per_resident_2024_usd": 826.97,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MN",
+      "name": "Minnesota",
+      "population_2024": 5793151,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "WV",
+      "name": "West Virginia",
+      "population_2024": 1769979,
+      "commercial_gaming_revenue_2024_usd": 878800000,
+      "revenue_per_resident_2024_usd": 496.5,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MD",
+      "name": "Maryland",
+      "population_2024": 6263220,
+      "commercial_gaming_revenue_2024_usd": 2611500000,
+      "revenue_per_resident_2024_usd": 416.96,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "KS",
+      "name": "Kansas",
+      "population_2024": 2970606,
+      "commercial_gaming_revenue_2024_usd": 631700000,
+      "revenue_per_resident_2024_usd": 212.65,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "UT",
+      "name": "Utah",
+      "population_2024": 3503613,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "population_2024": 31290831,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "VA",
+      "name": "Virginia",
+      "population_2024": 8811195,
+      "commercial_gaming_revenue_2024_usd": 1417100000,
+      "revenue_per_resident_2024_usd": 160.83,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "population_2024": 3675069,
+      "commercial_gaming_revenue_2024_usd": 761300000,
+      "revenue_per_resident_2024_usd": 207.15,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "WI",
+      "name": "Wisconsin",
+      "population_2024": 5960975,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "population_2024": 23372215,
+      "commercial_gaming_revenue_2024_usd": 687500000,
+      "revenue_per_resident_2024_usd": 29.42,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MI",
+      "name": "Michigan",
+      "population_2024": 10140459,
+      "commercial_gaming_revenue_2024_usd": 4193900000,
+      "revenue_per_resident_2024_usd": 413.58,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "CA",
+      "name": "California",
+      "population_2024": 39431263,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "NH",
+      "name": "New Hampshire",
+      "population_2024": 1409032,
+      "commercial_gaming_revenue_2024_usd": 79100000,
+      "revenue_per_resident_2024_usd": 56.14,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "HI",
+      "name": "Hawaii",
+      "population_2024": 1446146,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "LA",
+      "name": "Louisiana",
+      "population_2024": 4597740,
+      "commercial_gaming_revenue_2024_usd": 2763700000,
+      "revenue_per_resident_2024_usd": 601.1,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "PA",
+      "name": "Pennsylvania",
+      "population_2024": 13078751,
+      "commercial_gaming_revenue_2024_usd": 6871200000,
+      "revenue_per_resident_2024_usd": 525.37,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "RI",
+      "name": "Rhode Island",
+      "population_2024": 1112308,
+      "commercial_gaming_revenue_2024_usd": 711100000,
+      "revenue_per_resident_2024_usd": 639.3,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "ME",
+      "name": "Maine",
+      "population_2024": 1405012,
+      "commercial_gaming_revenue_2024_usd": 218700000,
+      "revenue_per_resident_2024_usd": 155.66,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MA",
+      "name": "Massachusetts",
+      "population_2024": 7136171,
+      "commercial_gaming_revenue_2024_usd": 1859600000,
+      "revenue_per_resident_2024_usd": 260.59,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "SC",
+      "name": "South Carolina",
+      "population_2024": 5478831,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    },
+    {
+      "state": "NE",
+      "name": "Nebraska",
+      "population_2024": 2005465,
+      "commercial_gaming_revenue_2024_usd": 145700000,
+      "revenue_per_resident_2024_usd": 72.65,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "IN",
+      "name": "Indiana",
+      "population_2024": 6924275,
+      "commercial_gaming_revenue_2024_usd": 2937300000,
+      "revenue_per_resident_2024_usd": 424.2,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "MT",
+      "name": "Montana",
+      "population_2024": 1137233,
+      "commercial_gaming_revenue_2024_usd": 7100000,
+      "revenue_per_resident_2024_usd": 6.24,
+      "reporting_status": "reported"
+    },
+    {
+      "state": "GA",
+      "name": "Georgia",
+      "population_2024": 11180878,
+      "commercial_gaming_revenue_2024_usd": null,
+      "revenue_per_resident_2024_usd": null,
+      "reporting_status": "not_reported_in_aga_table"
+    }
+  ]
+}

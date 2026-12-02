@@ -1,1 +1,115 @@
-{"lvcva_2025":{"annual_visitors":38545700,"visitor_gambled_pct":81,"average_gaming_budget_usd":848.95,"gaming_budget_population":"Among visitors who gambled","avg_gambling_hours_per_day":2.6,"vacation_pleasure_primary_trip_pct":49,"source":"https://www.lvcva.com/research/"},"ncpg_2021":{"overall_past_year_gambling_pct":73,"definition":"U.S. adults reporting at least one of 14 gambling activities in the prior 12 months","age_groups":[{"age":"18\u201324","pct":67},{"age":"25\u201334","pct":72},{"age":"35\u201344","pct":75},{"age":"45\u201354","pct":81},{"age":"55\u201364","pct":77},{"age":"65\u201374","pct":70},{"age":"75+","pct":64}],"source":"https://nyproblemgambling.org/wp-content/uploads/2023/12/RR-Attitudes-National-Survey-on-Gambling-Attitudes.pdf"},"ngcb_fy2025":{"strip_area_casino_count":51,"minimum_gaming_revenue_usd":1000000,"source":"https://www.gaming.nv.gov/siteassets/content/about/abstract/abstract-fy-2025.pdf#page=59"},"air_markets":{"arriving_passengers_all_us":19092915,"displayed_top_markets_total":16546658,"source":"https://assets.simpleviewcms.com/simpleview/image/upload/v1/clients/lasvegas/2025_Top_Air_Markets_City_State_Intl_1f39499a-7aed-442c-b405-50c2237e31fe.pdf","source_method":"U.S. DOT Origin & Destination database via Diio; sample of all U.S. tickets, as described in the report."}}
+{
+  "lvcva_2025": {
+    "annual_visitors": 38545700,
+    "visitor_gambled_pct": 81,
+    "average_gaming_budget_usd": 848.95,
+    "gaming_budget_population": "Among visitors who gambled",
+    "avg_gambling_hours_per_day": 2.6,
+    "vacation_pleasure_primary_trip_pct": 49,
+    "source": "https://www.lvcva.com/research/"
+  },
+  "ncpg_2021": {
+    "overall_past_year_gambling_pct": 73,
+    "definition": "U.S. adults reporting at least one of 14 gambling activities in the prior 12 months",
+    "age_groups": [
+      {
+        "age": "18–24",
+        "pct": 67
+      },
+      {
+        "age": "25–34",
+        "pct": 72
+      },
+      {
+        "age": "35–44",
+        "pct": 75
+      },
+      {
+        "age": "45–54",
+        "pct": 81
+      },
+      {
+        "age": "55–64",
+        "pct": 77
+      },
+      {
+        "age": "65–74",
+        "pct": 70
+      },
+      {
+        "age": "75+",
+        "pct": 64
+      }
+    ],
+    "source": "https://nyproblemgambling.org/wp-content/uploads/2023/12/RR-Attitudes-National-Survey-on-Gambling-Attitudes.pdf"
+  },
+  "ngcb_fy2025": {
+    "strip_area_casino_count": 51,
+    "minimum_gaming_revenue_usd": 1000000,
+    "source": "https://www.gaming.nv.gov/siteassets/content/about/abstract/abstract-fy-2025.pdf#page=59",
+    "strip_area_gaming_revenue_usd": 5509848670
+  },
+  "air_markets": {
+    "arriving_passengers_all_us": 19092915,
+    "displayed_top_markets_total": 16546658,
+    "source": "https://assets.simpleviewcms.com/simpleview/image/upload/v1/clients/lasvegas/2025_Top_Air_Markets_City_State_Intl_1f39499a-7aed-442c-b405-50c2237e31fe.pdf",
+    "source_method": "U.S. DOT Origin & Destination database via Diio; sample of all U.S. tickets, as described in the report."
+  },
+  "gambling_statistics": {
+    "lvcva_2025": {
+      "primary_gambling_purpose": [
+        {
+          "segment": "All visitors",
+          "pct": 7.3
+        },
+        {
+          "segment": "Air visitors",
+          "pct": 3.1
+        },
+        {
+          "segment": "Ground visitors",
+          "pct": 11.1
+        },
+        {
+          "segment": "Southern California visitors",
+          "pct": 32.2
+        },
+        {
+          "segment": "Other U.S. visitors",
+          "pct": 12.6
+        },
+        {
+          "segment": "International visitors",
+          "pct": 6.1
+        }
+      ],
+      "source": "https://assets.simpleviewcms.com/simpleview/image/upload/v1/clients/lasvegas/2025_LasVegasVPS_Matrix_Snapshot_c10c3a3f-f58b-4d4b-a15e-cdb0e673e247.pdf"
+    },
+    "ncpg_severe": {
+      "estimated_pct": 1,
+      "estimated_adults": 2500000,
+      "geography": "United States",
+      "period": "annual estimate",
+      "source": "https://www.ncpgambling.org/help-treatment/faqs-what-is-problem-gambling/"
+    },
+    "ngage_2024": {
+      "adults_many_times_pct": 8,
+      "online_bettors_many_times_pct": 19,
+      "adults_18_34_many_times_pct": 15,
+      "adults_55_plus_many_times_pct": 2,
+      "definition": "Reported experiencing at least one potential/problematic gambling behavior many times in the past year; this is not a clinical diagnosis or prevalence measure.",
+      "source": "https://www.ncpgambling.org/training/ngage-survey/ngage-3/"
+    },
+    "pew_2025": {
+      "adults_past_year_pct": 10,
+      "adults_18_29_pct": 17,
+      "men_18_29_pct": 21,
+      "women_18_29_pct": 16,
+      "source": "https://www.pewresearch.org/short-reads/2025/10/02/americans-increasingly-see-legal-sports-betting-as-a-bad-thing-for-society-and-sports/"
+    },
+    "aga_2024": {
+      "us_revenue_usd": 72038600000,
+      "source": "https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf"
+    }
+  }
+}
