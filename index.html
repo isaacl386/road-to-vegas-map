@@ -52,14 +52,14 @@
       </div>
 
       <section class="section">
-        <div class="section-head"><h3>Las Vegas · 2025</h3><span>visitor survey</span></div>
+        <div class="section-head"><h3>Las Vegas · 2025</h3></div>
         <div class="stats">
           <div class="stat"><div class="value" id="visitors">38.5M</div><div class="label">annual visitors to Las Vegas</div></div>
-          <div class="stat"><div class="value" id="vegas-gamble">81%</div><div class="label">of surveyed visitors gambled during their stay</div></div>
+          <div class="stat"><div class="value" id="strip-casino-count">51</div><div class="label">Strip area casinos with $1M+ in gaming revenue (FY 2025)</div></div>
           <div class="stat"><div class="value" id="budget">$849</div><div class="label">average gaming budget among gamblers</div></div>
           <div class="stat"><div class="value" id="vacation">49%</div><div class="label">came primarily for vacation or pleasure</div></div>
         </div>
-        <p class="profile-note">Gambling is a major part of the Vegas visitor experience, alongside leisure, conventions, events, and visiting friends or family. The figures describe visitors; they do not prove why any one person traveled.</p>
+        <p class="profile-note">Visitor figures: LVCVA. Casino count: <a href="https://www.gaming.nv.gov/siteassets/content/about/abstract/abstract-fy-2025.pdf#page=59" target="_blank" rel="noopener">Nevada Gaming Control Board</a>, fiscal year ended June 30, 2025.</p>
       </section>
 
       <section class="section">
@@ -266,11 +266,13 @@
         const [p,r,s,c]=await Promise.all(['places.geojson','air-markets.geojson','state-gambling-status.geojson','context.json'].map(x=>fetch(`data/${x}`).then(res=>{if(!res.ok)throw new Error(`${x}: ${res.status}`);return res.json()})));
         places=p;routes=r;states=s;context=c;
         const lv=context.lvcva_2025;document.getElementById('visitors').textContent=(lv.annual_visitors/1e6).toFixed(1)+'M';
-        document.getElementById('vegas-gamble').textContent=lv.visitor_gambled_pct+'%';document.getElementById('budget').textContent='$'+Math.round(lv.average_gaming_budget_usd);document.getElementById('vacation').textContent=lv.vacation_pleasure_primary_trip_pct+'%';
+        const casinoCount=fmt.format(context.ngcb_fy2025.strip_area_casino_count);
+        document.getElementById('strip-casino-count').textContent=casinoCount;
+        document.getElementById('budget').textContent='$'+Math.round(lv.average_gaming_budget_usd);document.getElementById('vacation').textContent=lv.vacation_pleasure_primary_trip_pct+'%';
         document.getElementById('market-total').textContent=(context.air_markets.displayed_top_markets_total/1e6).toFixed(1)+'M';
         drawCities(Number(document.getElementById('pop-filter').value));drawRoutes();
         vegasLayer=L.circleMarker([36.083361,-115.151817],{radius:10,color:'#155d77',weight:3,fillColor:'#efb744',fillOpacity:1}).addTo(map);
-        vegasLayer.bindPopup(`<div class="popup-title">Las Vegas, Nevada</div><div class="popup-row"><span>Annual visitors, 2025</span><b>${fmt.format(lv.annual_visitors)}</b></div><div class="popup-row"><span>Visitors who gambled during stay</span><b>${lv.visitor_gambled_pct}%</b></div><div class="popup-row"><span>Average gaming budget among gamblers</span><b>$${lv.average_gaming_budget_usd.toFixed(2)}</b></div><div class="popup-note">Tourism-wide figures; the map does not attribute every visitor or dollar to gambling.</div><div class="popup-tag">LVCVA Visitor Profile · 2025</div>`);
+        vegasLayer.bindPopup(`<div class="popup-title">Las Vegas, Nevada</div><div class="popup-row"><span>Annual visitors, 2025</span><b>${fmt.format(lv.annual_visitors)}</b></div><div class="popup-row"><span>Strip area casinos (FY 2025)</span><b>${casinoCount}</b></div><div class="popup-row"><span>Average gaming budget among gamblers</span><b>$${lv.average_gaming_budget_usd.toFixed(2)}</b></div><div class="popup-note">Casino count covers Nevada Gaming Control Board licensees in the Las Vegas Strip area with $1 million or more in gaming revenue for the fiscal year ended June 30, 2025.</div><div class="popup-tag">LVCVA · Nevada Gaming Control Board</div>`);
         drawStates();syncLayers();
         document.getElementById('loading').classList.add('hidden');
       }catch(e){document.querySelector('#loading .loading-card').textContent=`Map data could not load: ${e.message}. Check the data files and reload.`;console.error(e)}
