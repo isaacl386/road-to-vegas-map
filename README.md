@@ -16,7 +16,7 @@ The map shades state polygons by commercial gaming revenue per resident for 2024
 
 The American Gaming Association’s State of the States 2025 report summarizes 38 jurisdictions with legal commercial casino gaming or sports betting at year-end 2024. A state absent from its 2024 state table is shown in gray with “Not reported in AGA table”; it is not assigned a zero. The report excludes tribal gaming and most noncommercial gaming, with a stated exception for some Nevada restricted gaming locations. Gaming products, reporting methods, and state definitions vary. AGA-reported gaming revenue is after patrons’ winnings are paid, but before operating expenses; it is not operator profit.
 
-Color breaks group the 38 reported jurisdictions into roughly equal-sized revenue-per-resident bands to keep Nevada’s outlier from washing out smaller state differences. Popups show the exact per-resident value, total commercial gaming revenue, and the 2024 population denominator.
+Color breaks group the 38 reported jurisdictions into roughly equal-sized revenue-per-resident bands to keep Nevada’s outlier from washing out smaller state differences. Legend range labels are rounded; popups show the exact per-resident value, total commercial gaming revenue, and the 2024 population denominator.
 
 ## Air-market layer
 

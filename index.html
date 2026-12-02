@@ -62,8 +62,8 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">↗</div><div><h1>The Road to Vegas</h1><small>Population · visitor origins · gambling context</small></div></div>
-    <div class="header-meta"><span>U.S. focus</span><span class="year-pill">2025 DATA</span></div>
+    <div class="brand"><div class="brand-mark">↗</div><div><h1>The Road to Vegas</h1><small>State gaming markets · Las Vegas air origins</small></div></div>
+    <div class="header-meta"><span>U.S. focus</span><span class="year-pill">2024–2025 DATA</span></div>
   </header>
   <div class="workspace">
     <aside id="sidebar" class="open">
@@ -270,7 +270,7 @@
         return '<div class="popup-row"><span>'+label+'</span><b>'+statusLabel(v?.status||'unknown')+'</b></div>';
       }).join('');
       const commercial=p.legal.commercial_casinos;
-      return '<div class="popup-title">'+esc(p.name)+(p.state==='DC'?' (District of Columbia)':'')+'</div>'+
+      return '<div class="popup-title">'+esc(p.name+'</div>'+
         '<div class="popup-row"><span>2024 resident population</span><b>'+population+'</b></div>'+
         '<div class="popup-row"><span>Commercial gaming revenue, 2024</span><b>'+revenue+'</b></div>'+
         '<div class="popup-row"><span>Commercial revenue per resident, 2024</span><b>'+perResident+'</b></div>'+
@@ -301,7 +301,7 @@
       const selectOtherFeatures=!airArrivalsOnly();
       stateLayer?.eachLayer(layer=>{layer.options.interactive=selectOtherFeatures});
       routeLayer?.eachLayer(layer=>{layer.options.interactive=true});
-      if(vegasLayer)vegasLayer.options.interactive=true;
+      if(vegasLayer)vegasLayer.options.interactive=selectOtherFeatures;
       if(stateLayer&&map.hasLayer(stateLayer))stateLayer.bringToBack();
       if(routeLayer&&map.hasLayer(routeLayer))routeLayer.bringToFront();
       if(vegasLayer&&map.hasLayer(vegasLayer))vegasLayer.bringToFront();
@@ -318,7 +318,7 @@
         parts.push('<div style="margin-top:5px">2025 direct-air arrivals</div>');
         routeBands.forEach(b=>parts.push('<div><i class="key-line" style="border-color:'+b.color+'"></i>'+b.label+'</div>'));
       }
-      parts.push('<div><i class="key-outline"></i>Las Vegas destination</div>');
+      parts.push('<div class="profile-note">Quantile bands; range labels rounded.</div>');parts.push('<div><i class="key-outline"></i>Las Vegas destination</div>');
       document.getElementById('map-key').innerHTML='<b>What you’re seeing</b>'+parts.join('');
     }
     function searchItems(q){
