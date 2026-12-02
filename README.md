@@ -27,6 +27,6 @@ Then open <http://localhost:8000>. The page uses external CDN libraries and map 
 - National Council on Problem Gambling, [NGAGE 2.0 National Survey](https://www.ncpgambling.org/training/ngage-survey/download-ngage-2-national-report/).
 - American Gambling Markets Atlas, [data and methodology](https://gamblingatlas.org/data/), licensed under CC BY 4.0.
 - [OurAirports](https://ourairports.com/data/) airport coordinates.
-- Basemap tiles by [CARTO](https://carto.com/attributions/) using OpenStreetMap contributors.
+- Standard basemap tiles by [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Map and interactive page: **Isaac Linford**. Built with Leaflet and QGIS-exported Census place data.

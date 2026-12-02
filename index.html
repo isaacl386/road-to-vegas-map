@@ -6,7 +6,7 @@
   <meta name="description" content="An interactive map of U.S. city populations, Las Vegas air visitor origins, visitor gambling behavior, and state gambling laws.">
   <title>The Road to Vegas — Isaac Linford</title>
   <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preconnect" href="https://basemaps.cartocdn.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root{--ink:#17202c;--muted:#6c7682;--paper:#f5f5f0;--white:#fff;--line:#e2e4df;--gold:#e9aa36;--blue:#2586a6;--mint:#3d9b7e;--red:#d76c52;--shadow:0 10px 30px rgba(24,35,48,.13)}
@@ -105,7 +105,7 @@
 
       <div class="footer-credit">
         <b>Map by Isaac Linford</b><br>
-        QGIS place centroids: U.S. Census Bureau 2025 Cartographic Boundary files (EPSG:4326). Population: Census Vintage 2025 estimates. Visitor origins and profile: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Gambling participation: <a href="https://www.ncpgambling.org/training/ngage-survey/download-ngage-2-national-report/" target="_blank" rel="noopener">NCPG NGAGE 2.0</a>. Legal status: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. Airport coordinates: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Basemap: CARTO / OpenStreetMap.
+        QGIS place centroids: U.S. Census Bureau 2025 Cartographic Boundary files (EPSG:4326). Population: Census Vintage 2025 estimates. Visitor origins and profile: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Gambling participation: <a href="https://www.ncpgambling.org/training/ngage-survey/download-ngage-2-national-report/" target="_blank" rel="noopener">NCPG NGAGE 2.0</a>. Legal status: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. Airport coordinates: <a href="https://ourairports.com/data/" target="_blank" rel="noopener">OurAirports</a>. Basemap: OpenStreetMap contributors.
       </div>
     </aside>
     <main>
@@ -122,7 +122,11 @@
     const fmt = new Intl.NumberFormat('en-US');
     const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const map = L.map('map',{preferCanvas:true,zoomControl:true,scrollWheelZoom:true}).setView([39.4,-98.5],4);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      opacity: 0.65,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    }).addTo(map);
     const vegas=[36.08336,-115.15182];
     let places=[], routes=[], states=[], context={};
     let cityLayer,routeLayer,stateLayer,vegasLayer,cityLookup=[],routeLookup=[];
