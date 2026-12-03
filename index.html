@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive map comparing state gaming-market revenue relative to population and Las Vegas direct-air visitor origins.">
+  <meta name="description" content="Explore who visits Las Vegas, where air passengers come from, where Nevada casinos cluster, and how gambling varies across states.">
   <title>The Road to Vegas — Isaac Linford</title>
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -21,7 +21,7 @@
     details.source-note summary{cursor:pointer}details.source-note p,details.source-note ul{margin:8px 0}details.source-note ul{padding-left:20px}details.source-note a{color:inherit;text-decoration:underline}
     .section{border-top:1px solid var(--line);padding:15px 0 14px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.section-head h3{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#46515d;margin:0;font-weight:800}.section-head span{font-size:10px;color:#89929a}
     .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;min-height:72px}.stat .value{font:700 22px/1 Georgia,serif;color:#17202c}.stat .label{font-size:10px;color:#77818a;margin-top:7px;line-height:1.3}.stat.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:58px}.stat.wide .value{font-size:19px}.stat.wide .label{max-width:150px;text-align:right;margin:0}
-    .layer-list{display:grid;gap:8px}.layer-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.15s}.layer-option:hover{border-color:#b5c1c5}.layer-option input{margin:2px 0 0;accent-color:#267e8f}.layer-option strong{font-size:12px;display:block}.layer-option small{display:block;color:#7d8790;font-size:10px;margin-top:3px;line-height:1.35}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.dot.city{background:#d79a2d}.dot.flow{background:#338da3}.dot.state{background:#46a184}.dot.casino{background:#d76c52;border:1px solid #743e34;border-radius:2px;transform:rotate(45deg)}
+    .layer-list{display:grid;gap:8px}.layer-option{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.15s}.layer-option:hover{border-color:#b5c1c5}.layer-option input{margin:2px 0 0;accent-color:#267e8f}.layer-option strong{font-size:12px;display:block}.layer-option small{display:block;color:#7d8790;font-size:10px;margin-top:3px;line-height:1.35}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.dot.city{background:#d79a2d}.dot.flow{background:#338da3}.dot.state{background:#46a184}
     .control-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:10px;font-size:11px;color:#53606b}.control-row select{border:1px solid #d7dbd9;border-radius:8px;background:white;padding:7px 8px;color:var(--ink);font:inherit;max-width:168px}
     .searchbox{width:100%;border:1px solid #d7dbd9;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px;background:white;outline:none}.searchbox:focus{border-color:#4e99a6;box-shadow:0 0 0 3px rgba(64,142,159,.12)}.search-wrap{position:relative}.search-results{display:none;position:absolute;left:0;right:0;top:40px;background:white;border:1px solid #d7dbd9;border-radius:9px;box-shadow:var(--shadow);z-index:800;max-height:230px;overflow:auto}.search-results.open{display:block}.search-item{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 11px;font:inherit;cursor:pointer;color:var(--ink)}.search-item:hover{background:#f4f5f1}.search-item small{color:#7d8790;margin-left:5px}
     .callout{border-radius:11px;background:#f0f2f2;padding:11px 12px;font-size:11px;line-height:1.5;color:#52606b}.callout b{color:#273642}.profile-note{font-size:10px;line-height:1.45;color:#818a91;margin:8px 0 0}
@@ -51,33 +51,53 @@
     .footer-credit{font-size:10px;color:#818a91;line-height:1.55;padding-top:13px;border-top:1px solid var(--line)}.footer-credit a{color:#526c75;text-decoration:none}.footer-credit a:hover{text-decoration:underline}
     main{height:100%;min-width:0;position:relative;background:#e8ecea}#map{height:100%;width:100%;background:#e8ecea}.leaflet-container{font-family:inherit}.leaflet-control-attribution{font-size:9px!important}
     .map-status{position:absolute;left:54px;top:15px;z-index:450;background:rgba(255,255,255,.94);box-shadow:var(--shadow);border-radius:9px;padding:9px 12px;font-size:11px;color:#48545e;max-width:min(460px,calc(100% - 164px));line-height:1.4}.map-status b{color:#243440}.map-tools{position:absolute;right:15px;top:15px;z-index:450;display:flex;gap:8px}.map-tool{border:1px solid #dce0dc;background:rgba(255,255,255,.96);border-radius:8px;padding:8px 10px;font:600 11px inherit;color:#3a4650;cursor:pointer;box-shadow:0 4px 12px rgba(20,30,40,.08)}.map-tool:hover{background:white}
-    .map-key{position:absolute;right:15px;bottom:24px;z-index:450;background:rgba(255,255,255,.96);padding:10px 12px;border-radius:10px;box-shadow:var(--shadow);font-size:10px;color:#56626c;line-height:1.6;max-width:205px;max-height:min(55vh,520px);overflow:auto}.map-key b{display:block;color:#303d48;margin-bottom:4px;font-size:10px}.key-line{width:20px;display:inline-block;border-top:2px solid #2b8fa5;margin-right:6px;vertical-align:middle}.key-circle{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d79a2d;margin-right:6px;vertical-align:middle}.key-outline{display:inline-block;width:10px;height:10px;border:2px solid #2381a0;border-radius:50%;margin-right:5px;vertical-align:middle}.key-casino{display:inline-block;width:8px;height:8px;background:#d76c52;border:1px solid #743e34;border-radius:2px;transform:rotate(45deg);margin:0 7px 0 1px;vertical-align:middle}
+    .map-key{position:absolute;right:15px;bottom:24px;z-index:450;background:rgba(255,255,255,.96);padding:10px 12px;border-radius:10px;box-shadow:var(--shadow);font-size:10px;color:#56626c;line-height:1.6;max-width:205px;max-height:min(55vh,520px);overflow:auto}.map-key b{display:block;color:#303d48;margin-bottom:4px;font-size:10px}.key-line{width:20px;display:inline-block;border-top:2px solid #2b8fa5;margin-right:6px;vertical-align:middle}.key-circle{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d79a2d;margin-right:6px;vertical-align:middle}.key-outline{display:inline-block;width:10px;height:10px;border:2px solid #2381a0;border-radius:50%;margin-right:5px;vertical-align:middle}
     .leaflet-popup-content-wrapper{border-radius:11px}.leaflet-popup-content{margin:12px 14px;font-size:12px;line-height:1.45}.popup-title{font:600 17px Georgia,serif;margin:0 0 5px;color:#1d2a35}.popup-row{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #eef0ec;padding-top:5px;margin-top:5px}.popup-row span{color:#737e86}.popup-row b{text-align:right;color:#273642}.popup-note{font-size:10px;color:#7c858c;margin-top:8px;line-height:1.4}.popup-tag{display:inline-block;margin-top:6px;background:#f5edd9;border-radius:99px;padding:3px 7px;font-size:9px;color:#7a5a19;font-weight:700}
     .loading{position:absolute;inset:0;display:grid;place-items:center;z-index:700;background:rgba(245,245,240,.93);color:#586570;font-size:13px}.loading.hidden{display:none}.loading-card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
     @media(max-width:900px){.workspace{grid-template-columns:320px minmax(0,1fr)}aside{padding:16px 14px}.topbar{padding:0 15px}.brand h1{font-size:21px}}
     @media(max-width:650px){.topbar{height:62px}.brand-mark{width:34px;height:34px}.brand h1{font-size:19px}.brand small{font-size:8px}.header-meta{font-size:10px}.year-pill{padding:6px 8px}.workspace{height:calc(100% - 62px);display:block;position:relative}main{position:absolute;inset:0}aside{position:absolute;z-index:500;left:10px;top:72px;bottom:12px;width:min(330px,calc(100% - 20px));height:auto;border:1px solid #dfe1dc;border-radius:13px;box-shadow:var(--shadow);transition:transform .22s ease;transform:translateX(calc(-100% - 20px))}aside.open{transform:translateX(0)}.map-status{top:12px;max-width:min(460px,calc(100% - 68px))}.map-tools{right:10px;top:63px}.mobile-menu{display:block!important}.map-key{right:10px;bottom:16px;max-width:175px}}
     .mobile-menu{display:none}
+    .intro .intro-guide{margin-top:8px}
+    .layer-card{border:1px solid var(--line);border-radius:10px;background:white;overflow:hidden}
+    .layer-card:focus-within{border-color:#448690}
+    .layer-card .layer-option{border:0;border-radius:0;padding-bottom:5px}
+    .layer-option strong{line-height:1.45}
+    .dot.helpline{background:#70569e}
+    .layer-about{font-size:11px;color:#455862;margin:0 12px 5px 32px}
+    .layer-about summary,.strip-link{cursor:pointer;min-height:28px;line-height:28px}
+    .layer-about p{margin:2px 0 8px;line-height:1.55}
+    .layer-about a,.strip-link{color:#145b70}
+    .strip-link{background:none;border:0;padding:0 0 3px;margin:0 10px 6px 32px;font-family:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+    .casino-die{--pip:#fff8ed;display:inline-block;width:15px;height:15px;box-sizing:border-box;border-radius:4px;border:1px solid #56251e;vertical-align:-2px;margin-right:6px;background-color:#a74332;background-image:radial-gradient(circle at 25% 25%,var(--pip) 0 9%,transparent 11%),radial-gradient(circle at 75% 25%,var(--pip) 0 9%,transparent 11%),radial-gradient(circle at 50% 50%,var(--pip) 0 9%,transparent 11%),radial-gradient(circle at 25% 75%,var(--pip) 0 9%,transparent 11%),radial-gradient(circle at 75% 75%,var(--pip) 0 9%,transparent 11%)}
+    .casino-marker{display:flex;align-items:center;justify-content:center}
+    .casino-marker .casino-die{width:19px;height:19px;margin:0;box-shadow:0 0 0 1.5px white,0 2px 4px #36282055}
+    .casino-cluster{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:#662f25;background:#fff9ee;border:1px solid #864637;border-radius:7px;padding:3px 5px;box-shadow:0 1px 4px #36282044;font:700 11px/1 system-ui}
+    .casino-cluster .casino-die{width:14px;height:14px;box-shadow:none}
+    .casino-marker:focus-visible{outline:3px solid #075c80;border-radius:5px}
+    .casino-picker{max-height:180px;overflow:auto;display:grid;gap:3px}
+    .casino-picker button{background:#fff;border:0;text-align:left;color:#145b70;font:inherit;text-decoration:underline;padding:5px 0;cursor:pointer}
+    @media(max-width:650px){.map-key{max-height:36vh}.brand small{letter-spacing:.5px}}
+
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><div class="brand-mark">↗</div><div><h1>The Road to Vegas</h1><small>State gaming markets · Las Vegas air origins</small></div></div>
-    <div class="header-meta"><span>U.S. focus</span><span class="year-pill">2024–2025 DATA</span></div>
+    <div class="brand"><div class="brand-mark">↗</div><div><h1>The Road to Vegas</h1><small>Visitors, casinos &amp; gambling across the U.S.</small></div></div>
+    <div class="header-meta"><span>U.S. focus</span><span class="year-pill">2024–2026</span></div>
   </header>
   <div class="workspace">
     <aside id="sidebar" class="open">
       <div class="intro">
-        <div class="eyebrow">A spatial story</div>
-        <h2>Where gaming revenue concentrates</h2>
-        <p>Compare state gaming-market revenue relative to population and trace direct-air routes to Las Vegas.</p>
-        <div class="source-note"><b>How to read this.</b> The state figure is total reported commercial gaming revenue divided by population. It compares market activity; it does not estimate what the average resident spends or loses. Revenue includes visitors. Gray states have no value in the AGA 2024 table.</div>
+        <h2>What brings people to Las Vegas?</h2>
+        <p>In the 2025 visitor survey, <b>81%</b> of visitors gambled during their stay. <b>7.3%</b> named gambling as their main reason for coming.</p>
+        <p class="intro-guide">Follow the flights into Vegas, explore the casinos along the Strip, or compare gambling across states.</p>
       </div>
 
       <details class="gambling-panel" id="gambling-statistics">
-        <summary><span><b>Gambling statistics</b><small>Visitor surveys · U.S. research · gaming markets</small></span></summary>
+        <summary><span><b>Who gambles, and why do people visit?</b><small>Las Vegas visitor surveys and U.S. gambling statistics</small></span></summary>
         <div class="gambling-panel-body">
           <section class="stats-group">
-            <div class="section-head"><h3>Las Vegas visitor profile</h3><span>LVCVA · 2025</span></div>
+            <div class="section-head"><h3>What did Vegas visitors do?</h3><span>LVCVA · 2025</span></div>
             <div class="stats">
               <div class="stat"><div class="value" id="visitors">38.5M</div><div class="label">annual visitors to Las Vegas</div></div>
               <div class="stat"><div class="value" id="vegas-gamble">81%</div><div class="label">visitors who gambled during their stay</div></div>
@@ -88,7 +108,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Trip purpose: gambling</h3><span>survey segments</span></div>
+            <div class="section-head"><h3>Who came mainly to gamble?</h3><span>survey segments</span></div>
             <p class="profile-note">Share in each visitor segment who named gambling as the primary purpose of the current trip. These are broad survey groups, not feeder-market or city estimates.</p>
             <div class="origin-list" id="visitor-purpose-list">
               <div class="origin-stat"><span>All visitors</span><b>7.3%</b></div>
@@ -102,7 +122,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Problem gambling context</h3><span>NCPG · U.S.</span></div>
+            <div class="section-head"><h3>What do U.S. surveys tell us about gambling risk?</h3><span>NCPG · U.S.</span></div>
             <div class="stats">
               <div class="stat"><div class="value" id="severe-risk-rate">1%</div><div class="label">estimated to meet severe problem criteria in a year</div></div>
               <div class="stat"><div class="value" id="severe-risk-count">2.5 million</div><div class="label">U.S. adults in NCPG’s annual estimate</div></div>
@@ -113,7 +133,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Online sports betting</h3><span>Pew · 2025</span></div>
+            <div class="section-head"><h3>Who bets on sports online?</h3><span>Pew · 2025</span></div>
             <div class="stats">
               <div class="stat"><div class="value" id="pew-us-rate">10%</div><div class="label">U.S. adults who bet online on sports in the past year</div></div>
               <div class="stat"><div class="value" id="pew-young-rate">17%</div><div class="label">adults ages 18–29</div></div>
@@ -124,7 +144,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Commercial gaming markets</h3><span>AGA · 2024</span></div>
+            <div class="section-head"><h3>How large is the U.S. commercial gaming market?</h3><span>AGA · 2024</span></div>
             <div class="stat wide"><div class="value" id="us-commercial-revenue">$72.04B</div><div class="label">reported U.S. commercial gaming revenue</div></div>
             <p class="profile-note">The map divides state-level commercial gaming revenue by the Census July 1, 2024 population estimate. Revenue includes visitor activity, not just residents. AGA excludes tribal gaming and most noncommercial activity, with a stated Nevada exception; state reporting categories vary. <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA State of the States 2025</a> · <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv" target="_blank" rel="noopener">Census Vintage 2024</a>.</p>
             <div class="section-head" style="margin-top:12px"><h3>Highest reported state revenue per resident</h3><span>state market</span></div>
@@ -137,7 +157,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Las Vegas Strip area</h3><span>NGCB · FY 2025</span></div>
+            <div class="section-head"><h3>How much gaming revenue did Strip casinos report?</h3><span>NGCB · FY 2025</span></div>
             <div class="stats">
               <div class="stat"><div class="value" id="strip-casino-count">51</div><div class="label">licensees in the $1M+ gaming revenue cohort</div></div>
               <div class="stat"><div class="value" id="strip-gaming-revenue">$5.51B</div><div class="label">aggregate Strip-area gaming revenue</div></div>
@@ -146,7 +166,7 @@
           </section>
 
           <section class="stats-group">
-            <div class="section-head"><h3>Las Vegas air arrivals</h3><span>LVCVA · 2025</span></div>
+            <div class="section-head"><h3>How many passengers flew to Vegas?</h3><span>LVCVA · 2025</span></div>
             <div class="stats">
               <div class="stat"><div class="value" id="market-total">16.5M</div><div class="label">sampled arrivals across the top markets shown</div></div>
               <div class="stat"><div class="value" id="all-market-total">19.1M</div><div class="label">sampled direct-air arrivals from all U.S. markets</div></div>
@@ -157,19 +177,34 @@
       </details>
 
       <section class="section">
-        <div class="section-head"><h3>Map layers</h3><span>toggle on / off</span></div>
+        <div class="section-head"><h3>Explore the map</h3><span>Choose layers</span></div>
         <div class="layer-list">
-          <label class="layer-option"><input type="checkbox" id="toggle-state-revenue" checked><span><strong><i class="dot state"></i>Commercial gaming revenue per resident</strong><small>2024 state market revenue divided by population; includes visitors and is not personal spending.</small></span></label>
-          <label class="layer-option"><input type="checkbox" id="toggle-state-helpline"><span><strong><i class="dot state"></i>NCPG helpline contacts per 100,000 residents</strong><small>Reported 2024 contacts. This measures help-seeking, not gambling-problem prevalence.</small></span></label>
-          <label class="layer-option"><input type="checkbox" id="toggle-casinos" checked><span><strong><i class="dot casino"></i>Nevada commercial casino locations</strong><small>212 mapped directory locations; excludes tribal casinos and restricted slot venues. Counts differ from AGA’s 227 in 2025.</small></span></label>
-          <label class="layer-option"><input type="checkbox" id="toggle-routes" checked><span><strong><i class="dot flow"></i>Vegas direct-air markets</strong><small>Darker blue lines show more sampled passenger arrivals in 2025.</small></span></label>
-          <p class="profile-note">Only one state fill can be shown at a time. Casino pins show locations, not property size or gaming volume.</p>
+          <div class="layer-card">
+            <label class="layer-option" for="toggle-state-revenue"><input type="checkbox" id="toggle-state-revenue" checked><span><strong><i class="dot state" aria-hidden="true"></i>Gaming revenue by state</strong><small>2024 · dollars per resident</small></span></label>
+            <details class="layer-about"><summary aria-label="About this layer: Gaming revenue by state">About this layer</summary><p>Darker teal means more commercial gaming revenue relative to the state’s population. The American Gaming Association reports the revenue, including money from visitors. Dividing by the Census population lets you compare markets of different sizes. Gray states have no published value in this table. <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA report</a>.</p></details>
+            
+          </div>
+          <div class="layer-card">
+            <label class="layer-option" for="toggle-state-helpline"><input type="checkbox" id="toggle-state-helpline"><span><strong><i class="dot helpline" aria-hidden="true"></i>Gambling helpline use by state</strong><small>2024 · contacts per 100,000 residents</small></span></label>
+            <details class="layer-about"><summary aria-label="About this layer: Gambling helpline use by state">About this layer</summary><p>Darker purple means the national helpline recorded more calls, texts, and chats relative to the population. A person can reach out multiple times. Awareness, routing, and use of separate state helplines affect these figures. Estimating how common gambling disorder is requires other data. <a href="https://www.ncpgambling.org/wp-content/uploads/2026/05/2025-National-Problem-Gambling-Helpline-Annual-Report-Final.pdf#page=36" target="_blank" rel="noopener">NCPG report, Appendix A</a>.</p></details>
+            
+          </div>
+          <div class="layer-card">
+            <label class="layer-option" for="toggle-casinos"><input type="checkbox" id="toggle-casinos" checked><span><strong><span class="casino-die" aria-hidden="true"></span>Nevada’s commercial casinos</strong><small>November 2026 · 212 mapped locations</small></span></label>
+            <details class="layer-about"><summary aria-label="About this layer: Nevada’s commercial casinos">About this layer</summary><p>A die marks a casino. A number beside it tells you how many nearby properties are grouped there. Select a group to zoom in. The directory excludes tribal casinos and restricted slot venues such as bars. Of the 212 positions, 137 are approximate. The AGA counted 227 commercial casinos at the end of 2025 using a different inventory. <a href="https://casinonear.me/states/nevada/" target="_blank" rel="noopener">Nevada location directory</a>.</p></details>
+            <button type="button" class="strip-link" id="show-strip">Explore the Las Vegas Strip ↗</button>
+          </div>
+          <div class="layer-card">
+            <label class="layer-option" for="toggle-routes"><input type="checkbox" id="toggle-routes" checked><span><strong><i class="dot flow" aria-hidden="true"></i>Where do Vegas air passengers fly from?</strong><small>2025 · direct passenger arrivals</small></span></label>
+            <details class="layer-about"><summary aria-label="About this layer: Where do Vegas air passengers fly from?">About this layer</summary><p>Each blue line connects a departure airport to Las Vegas. Darker lines represent more sampled passenger arrivals from that market. A traveler can make several trips. These records identify the flight origin. The visitor survey above covers why people came. <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA research</a>.</p></details>
+            
+          </div>
         </div>
       </section>
 
       <section class="section">
-        <div class="section-head"><h3>Find a state or air market</h3></div>
-        <div class="control-row"><label for="selection-mode">Select on map</label><select id="selection-mode"><option value="all">States and air markets</option><option value="air">Air arrivals only</option></select></div>
+        <div class="section-head"><h3>Find a state or flight origin</h3></div>
+        <div class="control-row"><label for="selection-mode">Select on map</label><select id="selection-mode"><option value="all">All map features</option><option value="air">Air arrivals only</option></select></div>
         <div class="search-wrap"><input id="search" class="searchbox" type="search" placeholder="Try Nevada, Pennsylvania, Phoenix, or Denver" autocomplete="off"><div id="search-results" class="search-results"></div></div>
       </section>
 
@@ -332,12 +367,69 @@
         '<div class="popup-note">'+coordinateNote+' Casino pins show locations, not property size or gaming volume.</div>'+
         '<div class="popup-tag">CasinoNear directory · checked Nov 2026</div>';
     }
-    function drawCasinos(){
-      casinoLayer=L.geoJSON(casinoData,{
-        pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4.2,color:'#713c32',weight:.9,fillColor:'#d76c52',fillOpacity:.88}),
-        onEachFeature:(f,l)=>l.bindPopup(casinoPopup(f.properties))
-      });
-      if(document.getElementById('toggle-casinos').checked)casinoLayer.addTo(map);
+    const casinoDie = '<span class="casino-die" aria-hidden="true"></span>';
+
+    function showCasinoChoices(group, center) {
+      const panel = document.createElement('div');
+      const heading = document.createElement('h3');
+      heading.className = 'popup-title';
+      heading.textContent = 'Casinos at this location';
+      panel.append(heading);
+      const list = document.createElement('div');
+      list.className = 'casino-picker';
+      for (const place of group) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = place.feature.properties.name;
+        button.onclick = () => L.popup().setLatLng(place.latlng)
+          .setContent(casinoPopup(place.feature.properties)).openOn(map);
+        list.append(button);
+      }
+      panel.append(list);
+      L.popup().setLatLng(center).setContent(panel).openOn(map);
+    }
+
+    function drawCasinos() {
+      // Compare distances on the screen so neighboring properties separate as the map zooms.
+      casinoLayer.clearLayers();
+      const groups = [];
+      const zoom = map.getZoom();
+      for (const feature of casinoData.features) {
+        const latlng = L.GeoJSON.coordsToLatLng(feature.geometry.coordinates);
+        const pixel = map.project(latlng, zoom);
+        let group = groups.find(entry => entry.anchor.distanceTo(pixel) < 44);
+        if (!group) {
+          group = {anchor:pixel, places:[]};
+          groups.push(group);
+        }
+        group.places.push({feature, latlng});
+      }
+      const interactive = !airArrivalsOnly();
+      for (const {places} of groups) {
+        const bounds = L.latLngBounds(places.map(place => place.latlng));
+        const center = bounds.getCenter();
+        const count = places.length;
+        const name = count === 1 ? places[0].feature.properties.name : count + ' nearby casinos';
+        const icon = L.divIcon({
+          className:'casino-marker',
+          html:count === 1 ? casinoDie : '<span class="casino-cluster">'+casinoDie+count+'</span>',
+          iconSize:count === 1 ? [26,26] : [48,28]
+        });
+        const marker = L.marker(center,{icon,title:name,keyboard:interactive,interactive});
+        if (interactive && count === 1) {
+          marker.bindPopup(casinoPopup(places[0].feature.properties));
+        } else if (interactive) {
+          marker.on('click', () => {
+            if (zoom >= map.getMaxZoom() || bounds.getNorthEast().equals(bounds.getSouthWest())) {
+              showCasinoChoices(places, center);
+            } else {
+              const fitZoom = map.getBoundsZoom(bounds, false, L.point(80,80));
+              map.setView(center, Math.min(map.getMaxZoom(), Math.max(zoom+1, fitZoom)));
+            }
+          });
+        }
+        casinoLayer.addLayer(marker);
+      }
     }
     function syncLayers(){
       const stateVisible=document.getElementById('toggle-state-revenue').checked||document.getElementById('toggle-state-helpline').checked;
@@ -352,12 +444,10 @@
       const selectOtherFeatures=!airArrivalsOnly();
       stateLayer?.eachLayer(layer=>{layer.options.interactive=selectOtherFeatures});
       routeLayer?.eachLayer(layer=>{layer.options.interactive=true});
-      casinoLayer?.eachLayer(layer=>{layer.options.interactive=selectOtherFeatures});
       if(vegasLayer)vegasLayer.options.interactive=selectOtherFeatures;
       if(stateLayer&&map.hasLayer(stateLayer))stateLayer.bringToBack();
       if(routeLayer&&map.hasLayer(routeLayer))routeLayer.bringToFront();
       if(vegasLayer&&map.hasLayer(vegasLayer))vegasLayer.bringToFront();
-      if(casinoLayer&&map.hasLayer(casinoLayer))casinoLayer.bringToFront();
       updateKey();
     }
     function updateKey(){
@@ -380,17 +470,15 @@
         labels.push('helpline contacts per 100,000 · 2024');
       }
       if(casinosOn){
-        parts.push('<div style="margin-top:5px"><i class="key-casino"></i>Nevada commercial casino locations</div>');
-        parts.push('<div class="profile-note">212 directory properties; AGA counted 227 at year-end 2025. Counts differ by source.</div>');
+        parts.push('<div style="margin-top:5px"><span class="casino-die" aria-hidden="true"></span>Nevada casino · number = nearby casinos</div>');
         labels.push('Nevada casino locations · 2026 directory');
       }
       if(routesOn){
         parts.push('<div style="margin-top:5px">2025 direct-air arrivals</div>');
         routeBands.forEach(b=>parts.push('<div><i class="key-line" style="border-color:'+b.color+'"></i>'+b.label+'</div>'));
-        parts.push('<div><i class="key-outline"></i>Las Vegas destination</div>');
         labels.push('direct-air arrivals · 2025');
       }
-      if(!parts.length)parts.push('<div>No map layers selected.</div>');
+      parts.push('<div><i class="key-outline"></i>Las Vegas destination</div>');
       document.getElementById('map-key').innerHTML='<b>What you’re seeing</b>'+parts.join('');
       document.getElementById('map-status').innerHTML='<b>Map layers</b> · '+(labels.length?labels.join(' · '):'none selected');
     }
@@ -447,7 +535,9 @@
         const data=await Promise.all(files.map(x=>fetch('data/'+x).then(res=>{if(!res.ok)throw new Error(x+': '+res.status);return res.json()})));
         routes=data[0];states=data[1];context=data[2];stateRevenue=data[3].states;stateHelpline=data[4].states;casinoData=data[5];
         populateStatistics(context);
+        casinoLayer = L.layerGroup();
         drawRoutes();drawStates();drawCasinos();
+        map.on('zoomend', drawCasinos);
         stateLookup=states.features.map(f=>({label:f.properties.name,state:f.properties.state,kind:'state',feature:f}));
         vegasLayer=L.circleMarker([36.083361,-115.151817],{radius:10,color:'#155d77',weight:3,fillColor:'#efb744',fillOpacity:1}).addTo(map);
         vegasLayer.bindPopup('<div class="popup-title">Las Vegas, Nevada</div><div class="popup-row"><span>Annual visitors, 2025</span><b>'+fmt.format(context.lvcva_2025.annual_visitors)+'</b></div><div class="popup-row"><span>Visitors who gambled during stay</span><b>'+context.lvcva_2025.visitor_gambled_pct+'%</b></div><div class="popup-row"><span>Average gaming budget among gamblers</span><b>$'+context.lvcva_2025.average_gaming_budget_usd.toFixed(2)+'</b></div><div class="popup-note">Tourism-wide figures; the map does not attribute every visitor or dollar to gambling.</div><div class="popup-tag">LVCVA Visitor Profile · 2025</div>');
@@ -468,7 +558,20 @@
       routesToggle.disabled=onlyAir;
       map.closePopup();
       searchInput.placeholder=onlyAir?'Find an air market':'Try Nevada, Pennsylvania, Phoenix, or Denver';
+      if (casinoLayer) drawCasinos();
       syncLayers();searchItems(searchInput.value);
+    });
+    document.getElementById('show-strip').addEventListener('click', () => {
+      document.getElementById('toggle-casinos').checked = true;
+      if (airArrivalsOnly()) {
+        selectionMode.value = 'all';
+        selectionMode.dispatchEvent(new Event('change'));
+      }
+      syncLayers();
+      if (window.matchMedia('(max-width:650px)').matches) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+      map.setView([36.115,-115.174], 14);
     });
     searchInput.addEventListener('input',e=>searchItems(e.target.value));
     document.getElementById('reset-button').addEventListener('click',()=>map.setView([39.4,-98.5],4));
