@@ -172,7 +172,7 @@
 
       <div class="footer-credit">
         <b>Map by Isaac Linford</b><br>
-        State gambling-law categories: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. State revenue: <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA State of the States 2025</a>. State population: <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv" target="_blank" rel="noopener">U.S. Census Bureau Vintage 2024</a>. Vegas visitor and air-market data: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Basemap: CARTO / OpenStreetMap.
+        State gambling-law categories: <a href="https://gamblingatlas.org/data/" target="_blank" rel="noopener">American Gambling Markets Atlas (CC BY 4.0)</a>. State revenue: <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA State of the States 2025</a>. State population: <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv" target="_blank" rel="noopener">U.S. Census Bureau Vintage 2024</a>. Vegas visitor and air-market data: <a href="https://www.lvcva.com/research/" target="_blank" rel="noopener">LVCVA</a>. Basemap tiles: OpenStreetMap standard layer.
       </div>
     </aside>
     <main>
@@ -191,7 +191,7 @@
     const moneyCompact=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':'$'+(n/1e6).toFixed(2)+'M';
     const moneyPerResident=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
     const map=L.map('map',{preferCanvas:true,zoomControl:true,scrollWheelZoom:true}).setView([39.4,-98.5],4);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     let routes=[],states=[],context={},stateRevenue=[];
     let routeLayer,stateLayer,vegasLayer,routeLookup=[],stateLookup=[];
     const selectionMode=document.getElementById('selection-mode');
