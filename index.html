@@ -7,7 +7,7 @@
   <title>The Road to Vegas — Isaac Linford</title>
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="preconnect" href="https://tile.openstreetmap.org">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" onerror="this.onerror=null;var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(l)">
   <style>
     :root{--ink:#17202c;--muted:#6c7682;--paper:#f5f5f0;--white:#fff;--line:#e2e4df;--gold:#e9aa36;--blue:#2586a6;--mint:#3d9b7e;--red:#d76c52;--shadow:0 10px 30px rgba(24,35,48,.13)}
     *{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
@@ -184,8 +184,24 @@
       <div class="map-key" id="map-key"><b>What you’re seeing</b></div>
     </main>
   </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
+  window.__leafletReady=new Promise((resolve,reject)=>{
+    const sources=[
+      {url:"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="},
+      {url:"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="}
+    ];
+    let i=0;
+    const tryNext=()=>{
+      if(i>=sources.length){reject(new Error("Leaflet library is blocked or unavailable"));return;}
+      const source=sources[i++],script=document.createElement("script");
+      script.src=source.url;script.integrity=source.integrity;script.crossOrigin="anonymous";
+      script.onload=()=>resolve();script.onerror=tryNext;document.head.appendChild(script);
+    };
+    tryNext();
+  });
+</script>
+  <script>
+  window.__leafletReady.then(()=>{
   (()=>{
     const fmt=new Intl.NumberFormat('en-US');
     const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -370,7 +386,7 @@
     async function load(){
       try{
         const files=['air-markets.geojson','state-gambling-status.geojson','context.json?v=3','state-commercial-gaming-2024.json?v=1'];
-        const data=await Promise.all(files.map(x=>fetch('data/'+x).then(res=>{if(!res.ok)throw new Error(x+': '+res.status);return res.json()})));
+        const requests=Promise.all(files.map(x=>fetch('data/'+x).then(res=>{if(!res.ok)throw new Error(x+': '+res.status);return res.json()}))); const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('data requests timed out after 15 seconds')),15000)); const data=await Promise.race([requests,timeout]);
         routes=data[0];states=data[1];context=data[2];stateRevenue=data[3].states;
         populateStatistics(context);
         drawRoutes();drawStates();
@@ -400,6 +416,11 @@
     document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))document.getElementById('search-results').classList.remove('open')});
     load();
   })();
+  }).catch(e=>{
+    const card=document.querySelector('#loading .loading-card');
+    if(card)card.textContent='The map library could not load. Check your connection or content-blocking settings, then reload.';
+    console.error(e);
+  });
 </script>
 </body>
 </html>
