@@ -1,0 +1,315 @@
+{
+  "year": 2024,
+  "source": "National Council on Problem Gambling / Omni Institute, National Problem Gambling Helpline 2025 Annual Report, Appendix A",
+  "source_url": "https://www.ncpgambling.org/wp-content/uploads/2026/05/2025-National-Problem-Gambling-Helpline-Annual-Report-Final.pdf",
+  "definition": "Reported NCPG helpline contacts per 100,000 residents; this is a measure of help-seeking/contact volume, not gambling-problem prevalence.",
+  "coverage_note": "Does not include contacts made directly to state-specific contact centers or other methods outside the report's included data. 2025 coverage and reporting changed; this map uses 2024 only.",
+  "states": [
+    {
+      "state": "AL",
+      "name": "Alabama",
+      "rate_per_100k": 126,
+      "total_contacts_2024": 6408
+    },
+    {
+      "state": "AK",
+      "name": "Alaska",
+      "rate_per_100k": 54.6,
+      "total_contacts_2024": 402
+    },
+    {
+      "state": "AZ",
+      "name": "Arizona",
+      "rate_per_100k": 73.4,
+      "total_contacts_2024": 5417
+    },
+    {
+      "state": "AR",
+      "name": "Arkansas",
+      "rate_per_100k": 222.8,
+      "total_contacts_2024": 6795
+    },
+    {
+      "state": "CA",
+      "name": "California",
+      "rate_per_100k": 138.4,
+      "total_contacts_2024": 54369
+    },
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "rate_per_100k": 124.6,
+      "total_contacts_2024": 7306
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "rate_per_100k": 95.8,
+      "total_contacts_2024": 3471
+    },
+    {
+      "state": "DE",
+      "name": "Delaware",
+      "rate_per_100k": 131.1,
+      "total_contacts_2024": 1339
+    },
+    {
+      "state": "DC",
+      "name": "District of Columbia",
+      "rate_per_100k": 638.8,
+      "total_contacts_2024": 4352
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "rate_per_100k": 105.1,
+      "total_contacts_2024": 23569
+    },
+    {
+      "state": "GA",
+      "name": "Georgia",
+      "rate_per_100k": 103,
+      "total_contacts_2024": 11270
+    },
+    {
+      "state": "HI",
+      "name": "Hawaii",
+      "rate_per_100k": 97.4,
+      "total_contacts_2024": 1408
+    },
+    {
+      "state": "ID",
+      "name": "Idaho",
+      "rate_per_100k": 44.5,
+      "total_contacts_2024": 861
+    },
+    {
+      "state": "IL",
+      "name": "Illinois",
+      "rate_per_100k": 200.4,
+      "total_contacts_2024": 25440
+    },
+    {
+      "state": "IN",
+      "name": "Indiana",
+      "rate_per_100k": 77.5,
+      "total_contacts_2024": 5310
+    },
+    {
+      "state": "IA",
+      "name": "Iowa",
+      "rate_per_100k": 23.2,
+      "total_contacts_2024": 746
+    },
+    {
+      "state": "KS",
+      "name": "Kansas",
+      "rate_per_100k": 129.5,
+      "total_contacts_2024": 3816
+    },
+    {
+      "state": "KY",
+      "name": "Kentucky",
+      "rate_per_100k": 77.6,
+      "total_contacts_2024": 3517
+    },
+    {
+      "state": "LA",
+      "name": "Louisiana",
+      "rate_per_100k": 149.9,
+      "total_contacts_2024": 6914
+    },
+    {
+      "state": "ME",
+      "name": "Maine",
+      "rate_per_100k": 42.7,
+      "total_contacts_2024": 593
+    },
+    {
+      "state": "MD",
+      "name": "Maryland",
+      "rate_per_100k": 161.5,
+      "total_contacts_2024": 10023
+    },
+    {
+      "state": "MA",
+      "name": "Massachusetts",
+      "rate_per_100k": 86.2,
+      "total_contacts_2024": 6071
+    },
+    {
+      "state": "MI",
+      "name": "Michigan",
+      "rate_per_100k": 160.7,
+      "total_contacts_2024": 16196
+    },
+    {
+      "state": "MN",
+      "name": "Minnesota",
+      "rate_per_100k": 33.3,
+      "total_contacts_2024": 1912
+    },
+    {
+      "state": "MS",
+      "name": "Mississippi",
+      "rate_per_100k": 165,
+      "total_contacts_2024": 4863
+    },
+    {
+      "state": "MO",
+      "name": "Missouri",
+      "rate_per_100k": 83.2,
+      "total_contacts_2024": 5153
+    },
+    {
+      "state": "MT",
+      "name": "Montana",
+      "rate_per_100k": 39,
+      "total_contacts_2024": 436
+    },
+    {
+      "state": "NE",
+      "name": "Nebraska",
+      "rate_per_100k": 61,
+      "total_contacts_2024": 1207
+    },
+    {
+      "state": "NV",
+      "name": "Nevada",
+      "rate_per_100k": 302.6,
+      "total_contacts_2024": 9638
+    },
+    {
+      "state": "NH",
+      "name": "New Hampshire",
+      "rate_per_100k": 49,
+      "total_contacts_2024": 684
+    },
+    {
+      "state": "NJ",
+      "name": "New Jersey",
+      "rate_per_100k": 215,
+      "total_contacts_2024": 20093
+    },
+    {
+      "state": "NM",
+      "name": "New Mexico",
+      "rate_per_100k": 53.5,
+      "total_contacts_2024": 1134
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "rate_per_100k": 99.7,
+      "total_contacts_2024": 19786
+    },
+    {
+      "state": "NC",
+      "name": "North Carolina",
+      "rate_per_100k": 96.2,
+      "total_contacts_2024": 10323
+    },
+    {
+      "state": "ND",
+      "name": "North Dakota",
+      "rate_per_100k": 59.6,
+      "total_contacts_2024": 468
+    },
+    {
+      "state": "OH",
+      "name": "Ohio",
+      "rate_per_100k": 112,
+      "total_contacts_2024": 13224
+    },
+    {
+      "state": "OK",
+      "name": "Oklahoma",
+      "rate_per_100k": 132.5,
+      "total_contacts_2024": 5339
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "rate_per_100k": 35.5,
+      "total_contacts_2024": 1512
+    },
+    {
+      "state": "PA",
+      "name": "Pennsylvania",
+      "rate_per_100k": 206.3,
+      "total_contacts_2024": 26853
+    },
+    {
+      "state": "RI",
+      "name": "Rhode Island",
+      "rate_per_100k": 128,
+      "total_contacts_2024": 1410
+    },
+    {
+      "state": "SC",
+      "name": "South Carolina",
+      "rate_per_100k": 83.3,
+      "total_contacts_2024": 4414
+    },
+    {
+      "state": "SD",
+      "name": "South Dakota",
+      "rate_per_100k": 48.9,
+      "total_contacts_2024": 444
+    },
+    {
+      "state": "TN",
+      "name": "Tennessee",
+      "rate_per_100k": 101.8,
+      "total_contacts_2024": 7196
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "rate_per_100k": 109.2,
+      "total_contacts_2024": 32973
+    },
+    {
+      "state": "UT",
+      "name": "Utah",
+      "rate_per_100k": 50.8,
+      "total_contacts_2024": 1725
+    },
+    {
+      "state": "VT",
+      "name": "Vermont",
+      "rate_per_100k": 82.1,
+      "total_contacts_2024": 531
+    },
+    {
+      "state": "VA",
+      "name": "Virginia",
+      "rate_per_100k": 83.7,
+      "total_contacts_2024": 7286
+    },
+    {
+      "state": "WA",
+      "name": "Washington",
+      "rate_per_100k": 39.9,
+      "total_contacts_2024": 3121
+    },
+    {
+      "state": "WV",
+      "name": "West Virginia",
+      "rate_per_100k": 135.2,
+      "total_contacts_2024": 2404
+    },
+    {
+      "state": "WI",
+      "name": "Wisconsin",
+      "rate_per_100k": 65.7,
+      "total_contacts_2024": 3889
+    },
+    {
+      "state": "WY",
+      "name": "Wyoming",
+      "rate_per_100k": 93.4,
+      "total_contacts_2024": 544
+    }
+  ]
+}
