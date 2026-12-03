@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive map of 2024 state commercial gaming revenue per resident and Las Vegas direct-air visitor origins.">
+  <meta name="description" content="An interactive map comparing state gaming-market revenue relative to population and Las Vegas direct-air visitor origins.">
   <title>The Road to Vegas — Isaac Linford</title>
   <link rel="preconnect" href="https://tile.openstreetmap.org">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -69,8 +69,8 @@
       <div class="intro">
         <div class="eyebrow">A spatial story</div>
         <h2>Where gaming revenue concentrates</h2>
-        <p>Compare state commercial gaming markets per resident and trace direct-air routes to Las Vegas.</p>
-        <div class="source-note"><b>Read the map carefully.</b> State revenue divided by population is a comparison of market activity, not residents’ gambling losses or addiction prevalence. Visitors contribute to state revenue. Gray states have no value in the AGA 2024 table.</div>
+        <p>Compare state gaming-market revenue relative to population and trace direct-air routes to Las Vegas.</p>
+        <div class="source-note"><b>How to read this.</b> The state figure is total reported commercial gaming revenue divided by population. It compares market activity; it does not estimate what the average resident spends or loses. Revenue includes visitors. Gray states have no value in the AGA 2024 table.</div>
       </div>
 
       <details class="gambling-panel" id="gambling-statistics">
@@ -127,7 +127,7 @@
             <div class="section-head"><h3>Commercial gaming markets</h3><span>AGA · 2024</span></div>
             <div class="stat wide"><div class="value" id="us-commercial-revenue">$72.04B</div><div class="label">reported U.S. commercial gaming revenue</div></div>
             <p class="profile-note">The map divides state-level commercial gaming revenue by the Census July 1, 2024 population estimate. Revenue includes visitor activity, not just residents. AGA excludes tribal gaming and most noncommercial activity, with a stated Nevada exception; state reporting categories vary. <a href="https://www.americangaming.org/wp-content/uploads/2025/05/AGA-State-of-the-States-2025.pdf" target="_blank" rel="noopener">AGA State of the States 2025</a> · <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv" target="_blank" rel="noopener">Census Vintage 2024</a>.</p>
-            <div class="section-head" style="margin-top:12px"><h3>Highest reported revenue per resident</h3><span>state market</span></div>
+            <div class="section-head" style="margin-top:12px"><h3>Highest reported state revenue per resident</h3><span>state market</span></div>
             <div id="state-highlights" class="origin-list">
               <div class="origin-stat"><span>Nevada</span><b>$4,776.30</b></div>
               <div class="origin-stat"><span>Mississippi</span><b>$826.97</b></div>
@@ -159,7 +159,7 @@
       <section class="section">
         <div class="section-head"><h3>Map layers</h3><span>toggle on / off</span></div>
         <div class="layer-list">
-          <label class="layer-option"><input type="checkbox" id="toggle-state-revenue" checked><span><strong><i class="dot state"></i>Commercial gaming revenue per resident</strong><small>2024 statewide revenue divided by Census 2024 resident population; click states for revenue, population, and law categories.</small></span></label>
+          <label class="layer-option"><input type="checkbox" id="toggle-state-revenue" checked><span><strong><i class="dot state"></i>State gaming revenue per resident</strong><small>2024 state revenue divided by Census population; includes visitors and is not personal spending. Click for state total, population, and law categories.</small></span></label>
           <label class="layer-option"><input type="checkbox" id="toggle-routes" checked><span><strong><i class="dot flow"></i>Vegas direct-air markets</strong><small>Darker blue lines show more sampled passenger arrivals in 2025.</small></span></label>
         </div>
       </section>
@@ -178,7 +178,7 @@
     <main>
       <div id="map"></div>
       <div class="loading" id="loading"><div class="loading-card">Loading the map and data…</div></div>
-      <div class="map-status" id="map-status"><b>2024 state map</b> · commercial gaming revenue per resident · air arrivals 2025</div>
+      <div class="map-status" id="map-status"><b>2024 state map</b> · state gaming revenue per resident · air arrivals 2025</div>
       <div class="map-tools"><button class="map-tool mobile-menu" id="menu-button" aria-label="Toggle information panel">☰ Layers & data</button><button class="map-tool" id="reset-button">Reset view</button></div>
       <div class="map-key" id="map-key"><b>What you’re seeing</b></div>
     </main>
@@ -270,10 +270,10 @@
       }).join('');
       const commercial=p.legal.commercial_casinos;
       return '<div class="popup-title">'+esc(p.name)+'</div>'+
-        '<div class="popup-row"><span>2024 resident population</span><b>'+population+'</b></div>'+
-        '<div class="popup-row"><span>Commercial gaming revenue, 2024</span><b>'+revenue+'</b></div>'+
-        '<div class="popup-row"><span>Commercial revenue per resident, 2024</span><b>'+perResident+'</b></div>'+
-        '<div class="popup-note">Revenue per resident divides statewide AGA commercial gaming revenue by the Census July 1, 2024 population estimate. It measures market activity, includes visitors and is not residents’ gambling losses or addiction prevalence. AGA excludes tribal gaming and most noncommercial gaming, with a stated Nevada exception; state definitions vary.</div>'+
+        '<div class="popup-row"><span>State population, 2024</span><b>'+population+'</b></div>'+
+        '<div class="popup-row"><span>Total state commercial gaming revenue, 2024</span><b>'+revenue+'</b></div>'+
+        '<div class="popup-row"><span>Revenue per resident (state total ÷ population)</span><b>'+perResident+'</b></div>'+
+        '<div class="popup-note">Revenue per resident is the state’s total reported commercial gaming revenue divided by its Census July 1, 2024 population. It is a market comparison, includes visitor activity and does not estimate average personal spending, gambling losses or addiction. AGA excludes tribal gaming and most noncommercial gaming, with a stated Nevada exception; state definitions vary.</div>'+
         '<details class="popup-details"><summary>Current gambling-law categories</summary>'+legalRows+
         '<div class="popup-note">'+esc(commercial?.notes||'No commercial casino status note available.')+'</div></details>'+
         '<div class="popup-tag">AGA 2024 · Census Vintage 2024 · AGMA law snapshot</div>';
@@ -309,7 +309,7 @@
     function updateKey(){
       const parts=[];
       if(document.getElementById('toggle-state-revenue').checked){
-        parts.push('<div>Commercial gaming revenue per resident · 2024</div>');
+        parts.push('<div>State gaming revenue per resident · 2024</div>');
         revenueBands.forEach(b=>parts.push('<div class="legend-row"><i class="swatch" style="background:'+b.color+'"></i>'+b.label+'</div>'));
         parts.push('<div class="legend-row"><i class="swatch no-report"></i>Not reported in AGA table</div>');
       }
